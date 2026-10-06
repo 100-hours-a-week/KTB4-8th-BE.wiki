@@ -2,7 +2,7 @@
 
 ## 유튜브 연동 페이지
 
-<img width="393" height="849" alt="유튜브 연동 페이지" src="https://github.com/user-attachments/assets/92c72c85-0451-45fa-9fd6-15eaafc31fee" />
+<img width="200" height="435" alt="유튜브 연동 페이지" src="https://github.com/user-attachments/assets/92c72c85-0451-45fa-9fd6-15eaafc31fee" />
 
 ### 필요한 API
 
