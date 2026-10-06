@@ -15,7 +15,7 @@
 
 ## 보관한 이벤트 상세 페이지
 
-<img width="393" height="877" alt="보관한 이벤트 상세 페이지" src="https://github.com/user-attachments/assets/42371629-4386-486a-af84-1f6e6f4456d9" />
+<img width="200" height="435" alt="보관한 이벤트 상세 페이지" src="https://github.com/user-attachments/assets/42371629-4386-486a-af84-1f6e6f4456d9" />
 
 ### 필요한 API
 
