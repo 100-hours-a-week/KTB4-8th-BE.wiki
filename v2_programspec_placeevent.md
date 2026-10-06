@@ -15,30 +15,6 @@
 
 응답 본문으로 필요한 값:
 
-응답 본문 설명
-
-```
-응답 JSON 예시
-```
-
-- 보관한 장소 보관함에서 제거(`DELETE`)
-
-### 의문점
-
-## 보관한 이벤트 상세 페이지
-
-<img width="200" height="435" alt="보관한 이벤트 상세 페이지" src="https://github.com/user-attachments/assets/42371629-4386-486a-af84-1f6e6f4456d9" />
-
-### 필요한 API
-
-- 보관한 이벤트 상세 조회 API(`GET /api/v2/member/outing-collection-private/{eventId}`)
-
-  - 쿼리 파라미터
-  
-    - 쿼리 파라미터 설명
-
-응답 본문으로 필요한 값:
-
 보관한 장소의
 - 이름
 - 카테고리
@@ -68,6 +44,57 @@
         ...
     },
     "saved_at": Date ("YYYY-MM-DD")
+}
+```
+
+- 보관한 장소 보관함에서 제거(`DELETE`)
+
+### 의문점
+
+## 보관한 이벤트 상세 페이지
+
+<img width="200" height="435" alt="보관한 이벤트 상세 페이지" src="https://github.com/user-attachments/assets/42371629-4386-486a-af84-1f6e6f4456d9" />
+
+### 필요한 API
+
+- 보관한 이벤트 상세 조회 API(`GET /api/v2/member/outing-collection-private/{eventId}`)
+
+  - 쿼리 파라미터
+  
+    - 쿼리 파라미터 설명
+
+응답 본문으로 필요한 값:
+
+보관한 이벤트의
+- 이름
+- 시작일
+- 종료일
+- 카테고리 (팝업스토어 등)
+- 개최 장소명
+- 개최 장소 주소 (시 + 구)
+- 개최 장소 상세 주소 (도로명주소)
+- 개최 장소 좌표 (위도, 경도)
+- AI 요약
+- 연결된 콘텐츠 목록
+
+```
+{
+    "event_id": Integer,
+    "start_at": Date ("YYYY-MM-DD"),
+    "end_at": Date ("YYYY-MM-DD"),
+    "category": String,
+    "venue_name": String,
+    "address_sg": String,
+    "address_road": String,
+    "coordinate": {
+        "lat": Float,
+        "lng": Float
+    },
+    "description": String,
+    "linked": {
+        "https://youtube.com/watch/...",
+        ...
+    }
 }
 ```
 
