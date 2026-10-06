@@ -63,19 +63,22 @@
 각 이벤트의
 
 - 보관함 ID (링크 제공용)
-- 이름
-- 카테고리 (카페 등)
-- 지역 (시+구)
+- 시작일 (미정 가능)
+- 마감일 (미정 가능)
+- 진행될 장소명 (건물명 or 지역명 등... 매우 자유로움)
+- 진행될 장소의 주소 (시+구)
 - 설명
 
 ```
 {
-  "places": {
+  "events": {
     {
-      "place_id": Integer,
+      "event_id": Integer,
       "name": String,
-      "category": String,
-      "location": String,
+      "start_at": Date("yyyy-mm-dd", Nullable),
+      "end_at": Date("yyyy-mm-dd", Nullable),
+      "happens_in": String,
+      "address": String(시 + 구),
       "description": String
     },
     ...
@@ -85,6 +88,8 @@
 
 ### 의문점
 
+- 진행될 장소라는 게 매우 애매함
+- 좀 더 명확한 기준을 정하면 좋을 것 같음
 
 ## 코스 탭
 
@@ -93,9 +98,56 @@
 
 ### 필요한 API
 
-- 보관한 코스 조회 API
+- 보관한 코스 조회 API(`GET /api/v2/outing-collection-private?type=course&filterBy=location`)
+
+  - type: 장소, 이벤트, 코스 (String)
+  - filterBy: 필터링 기준 (String)
+    - 지역 기반 필터링만 제공하므로 "location"만 유효
+
+응답 본문으로 필요한 값: 
+
+각 코스의
+
+- 보관함 ID (링크 제공용)
+- 이름
+- 지역(시 + 구)
+- 구성 장소/이벤트 수
+- 총 소요 시간 (시간 단위)
+- 저장일
+- 구성 장소/이벤트
+  - 순번
+  - 이름
+  - 카테고리 (카페, 이벤트, 등...)
+  - 종료 여부 (이벤트의 경우)
+
+```
+{
+  "courses": {
+    {
+      "course_id": Integer,
+      "name": String,
+      "location": String (시 + 구),
+      "total_count": Integer,
+      "total_hours": Integer,
+      "saved_at": Date("YYYY-MM-DD"),
+      "elements": {
+        {
+          "sequence": Integer,
+          "name": String,
+          "category": String,
+          ("is_ended": Boolean (이벤트일 때만))
+        },
+        ...
+      } 
+    },
+    ...
+  }
+}
+```
 
 ### 의문점
+
+장소 탭과 동일
 
 ## 예외 처리
 
