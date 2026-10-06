@@ -14,6 +14,7 @@
 **의존성**
 
 - `JwtDecoder`
+- `AccessTokenFailAuthenticationEntryPoint`
 
 **인증 로직**
 
