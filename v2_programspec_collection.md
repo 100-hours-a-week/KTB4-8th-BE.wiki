@@ -6,6 +6,22 @@
 
 <img width="200" height="435" alt="보관함 상세 페이지 - 장소 탭 - 지역 필터" src="https://github.com/user-attachments/assets/0fcea3f5-eebd-4bad-9311-4195193acb55" />
 
+보관한 장소 목록 조회 API(`GET /api/v2/outing-collection-private?type=place&sortBy=location`)
+
+응답 본문으로 필요한 값: 
+
+각 장소의
+
+- 보관함 ID (링크 제공용)
+- 이름
+- 카테고리 (카페 등)
+- 지역 (시+구)
+- 설명
+
+'전체 유형'의 정렬 기준은 화면 정의서에 의하면 더미 값임
+
+장소 정렬의 기준이 될 장소는 화면 정의서에 나온 예시처럼 서울, 경기, ... 인지, 아니면 화면 정의서에 기술된 대로 모든 시, 도를 포함하는 지?
+
 ## 이벤트 탭
 
 <img width="200" height="435" alt="보관함 상세 페이지 - 이벤트 탭" src="https://github.com/user-attachments/assets/ef96defb-231a-477d-b30f-5c94350e8bce" />
