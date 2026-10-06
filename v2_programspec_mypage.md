@@ -20,7 +20,7 @@
 {
     "services": {
         "name": String,
-        "last_job_at": Date ("YYYY-MM-DD HH:mm:ss")
+        "last_job_datetime": Date ("YYYY-MM-DD HH:mm:ss")
     }
 }
 ```
