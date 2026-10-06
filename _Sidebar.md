@@ -12,5 +12,10 @@ v2
    - [유튜브 분석](v2_techspec_youtubeanalyze)
    - [개인 여정 가이드 보관함](v2_techspec_outingguidecollection)
  - [프로그램 정의서](v2_programspec)
+   - [보관함 조회 페이지]
+   - [보관한 장소/이벤트 상세 페이지]
+   - [보관한 코스 상세 페이지]
+   - [마이페이지]
+   - [유튜브 연동 페이지]
 
 v3
