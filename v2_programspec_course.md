@@ -7,40 +7,38 @@
 
 ### 필요한 API
 
-- 보관한 코스 상세 조회 API(`GET 주소`)
-  
-  - 쿼리 파라미터
-  
-    - 쿼리 파라미터 설명
+- 보관한 코스 상세 조회 API(`GET /api/v2/user/outing-collection-private/{courseId}`)
 
 응답 본문으로 필요한 값:
 
-응답 본문 설명
+보관한 코스의
+- ID
+- 이름
+- 총 소요 시간
+- 구성 요소
+  - 좌표 (위도, 경도)
+  - 이름
+  - 카테고리 (카페 등)
+  - 이용 가능 여부
 
 ```
-응답 JSON 예시
+{
+  "course_id": Integer,
+  "name": String,
+  "total_time": Integer,
+  "elements": {
+    "coordinate": {
+      "lat": Float,
+      "lng": Float
+    },
+    "name": String,
+    "category": String,
+    "is_available": Boolean
+  }
+}
 ```
 
-- 보관한 코스 보관함에서 삭제 API(`DELETE 주소`)
+- 보관한 코스 보관함에서 삭제 API(`DELETE /api/v2/user/outing-collection-private/{courseId}`)
   
-  - 쿼리 파라미터
-  
-    - 쿼리 파라미터 설명
-
-응답 본문으로 필요한 값:
-
-응답 본문 설명
-
-```
-응답 JSON 예시
-```
-
-
-### 의문점
-
-## 예외 처리
-
-<img width="200" height="435" alt="보관함 상세 페이지 - 코스 탭 - 저장한 코스 없음" src="https://github.com/user-attachments/assets/edb2ba75-7ceb-4b5c-89d8-f916740f7615" />
-
 
 ### 의문점
