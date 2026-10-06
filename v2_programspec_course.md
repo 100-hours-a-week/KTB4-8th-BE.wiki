@@ -7,7 +7,7 @@
 
 ### 필요한 API
 
-- 보관한 코스 상세 조회 API(`GET /api/v2/user/outing-collection-private/{courseId}`)
+- 보관한 코스 상세 조회 API(`GET /api/v2/member/outing-collection-private/{courseId}`)
 
 응답 본문으로 필요한 값:
 
@@ -38,7 +38,7 @@
 }
 ```
 
-- 보관한 코스 보관함에서 삭제 API(`DELETE /api/v2/user/outing-collection-private/{courseId}`)
+- 보관한 코스 보관함에서 삭제 API(`DELETE /api/v2/member/outing-collection-private/{courseId}`)
   
 
 ### 의문점
