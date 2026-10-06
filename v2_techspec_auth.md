@@ -203,13 +203,13 @@ HttpSecurity
 | httpBasic | 비활성화 |
 | oAuthLogin | 활성화 |
 | sessionManagement | If Required |
-| permitAll | POST /api/v1/user/auth-session, GET /oauth2/**, GET /login/oauth2/code/** |
+| permitAll | POST `/api/v1/user/auth-session`, GET `/oauth2/**`, GET `/login/oauth2/code/**` |
 
 oauth2Login
 
 | 속성 | 설정값 |
 | --- | --- |
-| successHandler | `OidcLoginSuccessHandler' |
+| successHandler | `OidcLoginSuccessHandler` |
 
 ### FallbackFilterChain
 
