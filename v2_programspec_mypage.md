@@ -16,10 +16,17 @@
 
 응답 본문으로 필요한 값:
 
-응답 본문 설명
+회원의
+- 연결된 서비스
+- 마지막 작업을 실행한 일시
 
 ```
-응답 JSON 예시
+{
+    "services": {
+        "name": String,
+        "last_job_at": Date ("YYYY-MM-DD HH:mm:ss")
+    }
+}
 ```
 
 ### 의문점
