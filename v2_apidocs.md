@@ -3,6 +3,7 @@
 ## 목록
 
 | API 이름 | 엔드포인트 주소 |
+| --- | --- |
 | 보관함에 코스 보관 API | `POST /api/v2/member/saved-journey/courses` |
 | 보관함 조회 API | `GET /api/v2/member/saved-journey` |
 | 보관한 장소 상세 조회 API | `GET /api/v2/member/saved-journey/places/{placeId}` |
