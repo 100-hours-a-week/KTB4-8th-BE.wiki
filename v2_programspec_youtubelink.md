@@ -6,7 +6,7 @@
 
 ### 필요한 API
 
-- 유튜브 연동 정보 조회 API(`GET /api/v2/user/`)
+- 유튜브 연동 정보 조회 API(`GET /api/v2/member/youtube-connection`)
 
 응답 본문으로 필요한 값:
 
@@ -26,7 +26,7 @@
 }
 ```
 
-- 유튜브 연동 해제 API(`DELETE /api/v2/user/`)
+- 유튜브 연동 해제 API(`DELETE /api/v2/member/youtube-connection`)
   
 
 ### 의문점
