@@ -75,7 +75,7 @@
     "start_date": Date ("YYYY-MM-DD"),
     "end_date": Date ("YYYY-MM-DD"),
     "category": String,
-    "venue_name": String,
+    "place_name": String,
     "address_sg": String,
     "address_road": String,
     "coordinate": {
