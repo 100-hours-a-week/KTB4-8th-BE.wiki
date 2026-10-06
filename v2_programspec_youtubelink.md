@@ -21,7 +21,7 @@
     "email": String,
     "connection_status": String,
     "last_sync_datetime": Date ("YYYY-MM-DD HH:mm:ss"),
-    "liked_videos_count": Integer,
+    "fetched_videos_count": Integer,
     "pending_videos_count": Integer
 }
 ```
