@@ -2,8 +2,8 @@
 
 ## 보관한 장소 상세 페이지
 
-<img width="393" height="877" alt="보관한 장소 상세 페이지" src="https://github.com/user-attachments/assets/cee26699-cc0d-42f1-b0d4-de3de5e94850" />
-<img width="393" height="852" alt="보관한 장소 상세 페이지 - 삭제 팝업" src="https://github.com/user-attachments/assets/c4caaa04-ab0d-4342-a19f-3da87cbc9163" />
+<img width="200" height="435" alt="보관한 장소 상세 페이지" src="https://github.com/user-attachments/assets/cee26699-cc0d-42f1-b0d4-de3de5e94850" />
+<img width="200" height="435" alt="보관한 장소 상세 페이지 - 삭제 팝업" src="https://github.com/user-attachments/assets/c4caaa04-ab0d-4342-a19f-3da87cbc9163" />
 
 ### 필요한 API
 
