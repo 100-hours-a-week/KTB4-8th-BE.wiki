@@ -155,6 +155,5 @@
 <img width="200" height="435" alt="보관함 상세 페이지 - 조회 실패" src="https://github.com/user-attachments/assets/99b5ac64-c726-4721-82ef-f87f809ae5c5" />
 <img width="200" height="435" alt="보관함 상세 페이지 - 조회 재시도" src="https://github.com/user-attachments/assets/74143f1d-e87c-4525-be15-52cfb395aa91" />
 
-### 필요한 API
-
-### 의문점
+- 각 조회 요청 API는 선택한 조건에 해당할 항목이 없을 시 빈 리스트를 반환해야 함
+- 각 조회 요청 API는 타임아웃 예외 시 응답 결과를 구현되어야 함
