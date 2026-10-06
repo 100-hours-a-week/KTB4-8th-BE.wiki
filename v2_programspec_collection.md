@@ -76,8 +76,8 @@
     {
       "event_id": Integer,
       "name": String,
-      "start_at": Date("yyyy-mm-dd", Nullable),
-      "end_at": Date("yyyy-mm-dd", Nullable),
+      "start_date": Date("yyyy-mm-dd", Nullable),
+      "end_date": Date("yyyy-mm-dd", Nullable),
       "happens_in": String,
       "address_sg": String(시 + 구),
       "description": String
@@ -131,7 +131,7 @@
       "address_sg": String (시 + 구),
       "total_count": Integer,
       "total_hours": Integer,
-      "saved_at": Date("YYYY-MM-DD"),
+      "save_date": Date("YYYY-MM-DD"),
       "elements": {
         {
           "sequence": Integer,
