@@ -28,8 +28,8 @@
     "place_id": Integer,
     "name": String,
     "category": String,
-    "address": String,
-    "road_address": String,
+    "address_sg": String,
+    "address_road": String,
     "coordinate": {
         "lat": Float,
         "lng": Float
@@ -39,7 +39,7 @@
         "https://youtube.com/watch/...",
         ...
     },
-    "saved_at": Date ("YYYY-MM-DD")
+    "save_date": Date ("YYYY-MM-DD")
 }
 ```
 
@@ -72,8 +72,8 @@
 ```
 {
     "event_id": Integer,
-    "start_at": Date ("YYYY-MM-DD"),
-    "end_at": Date ("YYYY-MM-DD"),
+    "start_date": Date ("YYYY-MM-DD"),
+    "end_date": Date ("YYYY-MM-DD"),
     "category": String,
     "venue_name": String,
     "address_sg": String,
