@@ -25,7 +25,7 @@
 {
   "course_id": Integer,
   "name": String,
-  "total_time": Integer,
+  "total_duration_hours": Integer,
   "elements": {
     "coordinate": {
       "lat": Float,
