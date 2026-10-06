@@ -78,7 +78,7 @@
       "name": String,
       "start_date": Date("yyyy-mm-dd", Nullable),
       "end_date": Date("yyyy-mm-dd", Nullable),
-      "happens_in": String,
+      "place_name": String,
       "address_sg": String(시 + 구),
       "description": String
     },
