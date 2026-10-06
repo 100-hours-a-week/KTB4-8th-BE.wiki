@@ -8,7 +8,7 @@
 
 ### 필요한 API 
 
-- 보관한 장소 목록 조회 API(`GET /api/v2/outing-collection-private?type=place&filterBy=location`)
+- 보관한 장소 목록 조회 API(`GET /api/v2/member/outing-collection-private?type=place&filterBy=location`)
 
   - type: 장소, 이벤트, 코스 (String)
   - filterBy: 필터링 기준 (String)
@@ -54,7 +54,7 @@
 
 ### 필요한 API
 
-- 보관한 이벤트 조회 API(`GET /api/v2/outing-collection-private?type=event&enableInvalid=true`)
+- 보관한 이벤트 조회 API(`GET /api/v2/member/outing-collection-private?type=event&enableInvalid=true`)
 
   - type: 장소, 이벤트, 코스 (String)
   - enableInvalid: 지난 이벤트를 표시할 지 여부 (Boolean)
@@ -99,7 +99,7 @@
 
 ### 필요한 API
 
-- 보관한 코스 조회 API(`GET /api/v2/outing-collection-private?type=course&filterBy=location`)
+- 보관한 코스 조회 API(`GET /api/v2/member/outing-collection-private?type=course&filterBy=location`)
 
   - type: 장소, 이벤트, 코스 (String)
   - filterBy: 필터링 기준 (String)
