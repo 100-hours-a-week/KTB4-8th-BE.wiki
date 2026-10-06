@@ -32,7 +32,7 @@
       "place_id": Integer,
       "name": String,
       "category": String,
-      "location": String,
+      "address_sg": String (시 + 구),
       "description": String
     },
     ...
@@ -79,7 +79,7 @@
       "start_at": Date("yyyy-mm-dd", Nullable),
       "end_at": Date("yyyy-mm-dd", Nullable),
       "happens_in": String,
-      "address": String(시 + 구),
+      "address_sg": String(시 + 구),
       "description": String
     },
     ...
@@ -128,7 +128,7 @@
     {
       "course_id": Integer,
       "name": String,
-      "location": String (시 + 구),
+      "address_sg": String (시 + 구),
       "total_count": Integer,
       "total_hours": Integer,
       "saved_at": Date("YYYY-MM-DD"),
