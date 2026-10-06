@@ -1,6 +1,7 @@
 v1
 
 v2
+ - [작업 내용](v2_tasks)
  - [API 명세서](v2_apidocs)
  - [도메인 테크스펙](v2_techspec)
    - [인증/인가](v2_techspec_auth)
