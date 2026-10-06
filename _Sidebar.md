@@ -11,5 +11,6 @@ v2
    - [추천](v2_techspec_recommendation)
    - [유튜브 분석](v2_techspec_youtubeanalyze)
    - [개인 여정 가이드 보관함](v2_techspec_outingguidecollection)
+ - [프로그램 정의서](v2_programspec)
 
 v3
