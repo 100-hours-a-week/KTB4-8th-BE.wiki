@@ -1,0 +1,3 @@
+| 용어 | 뜻 | 영어 |
+| --- | --- | --- |
+| 유튜브 연동 | youtube.readonly 권한을 이용하는 작업들 | YoutubeConnection |
