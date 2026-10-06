@@ -2,7 +2,7 @@
 
 ## 마이페이지
 
-<img width="393" height="851" alt="마이페이지" src="https://github.com/user-attachments/assets/8ab982b3-21c0-40cc-a34d-692bb45cd825" />
+<img width="200" height="435" alt="마이페이지" src="https://github.com/user-attachments/assets/8ab982b3-21c0-40cc-a34d-692bb45cd825" />
 
 ### 필요한 API
 
