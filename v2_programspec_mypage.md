@@ -6,13 +6,9 @@
 
 ### 필요한 API
 
-- 회원 정보 조회 API(`GET /api/v2/user`)
+- 회원 정보 조회 API(`GET /api/v2/member`)
   
-- 회원의 연결된 서비스 조회 API(`GET 주소`)
-  
-  - 쿼리 파라미터
-  
-    - 쿼리 파라미터 설명
+- 회원의 연결된 서비스 조회 API(`GET /api/v2/member/external-connections`)
 
 응답 본문으로 필요한 값:
 
