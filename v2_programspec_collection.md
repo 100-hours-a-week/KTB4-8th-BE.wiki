@@ -12,6 +12,7 @@
 
   - type: 장소, 이벤트, 코스 (String)
   - filterBy: 필터링 기준 (String)
+
     - 지역 기반 필터링만 제공하므로 "location"만 유효
 
 응답 본문으로 필요한 값: 
@@ -102,6 +103,7 @@
 
   - type: 장소, 이벤트, 코스 (String)
   - filterBy: 필터링 기준 (String)
+
     - 지역 기반 필터링만 제공하므로 "location"만 유효
 
 응답 본문으로 필요한 값: 
