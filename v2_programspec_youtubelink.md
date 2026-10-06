@@ -14,24 +14,23 @@
 
 응답 본문으로 필요한 값:
 
-응답 본문 설명
+- 이메일
+- 연결 상태
+- 마지막 동기화 일시
+- 불러온 좋아요 영상
+- 분석 대기 중인 영상
 
 ```
-응답 JSON 예시
+{
+    "email": String,
+    "connection_status": String,
+    "last_sync_date": Date ("YYYY-MM-DD HH:mm:ss"),
+    "liked_videos": Integer,
+    "pending_videos": Integer
+}
 ```
 
 - 유튜브 연동 해제 API(`DELETE /api/v2/user/`)
   
-  - 쿼리 파라미터
-  
-    - 쿼리 파라미터 설명
-
-응답 본문으로 필요한 값:
-
-응답 본문 설명
-
-```
-응답 JSON 예시
-```
 
 ### 의문점
