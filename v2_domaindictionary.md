@@ -4,3 +4,4 @@
 | 개수 | | *_count |
 | 일자 | | *_date |
 | 일시 | | *_datetime |
+| Type - Category | | |
