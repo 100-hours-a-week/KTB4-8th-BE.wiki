@@ -85,7 +85,7 @@ oauth2ResourceServer
 
 - `RefreshFilter`
 - `RefreshAuthentication`
-- `RefreshTokenManager'
+- `RefreshTokenManager`
 - `RefreshAuthorizationProvider`
 - `RefreshTokenFailAuthenticationEntryPoint`
 
