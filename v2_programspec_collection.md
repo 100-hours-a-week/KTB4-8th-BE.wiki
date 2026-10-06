@@ -18,6 +18,21 @@
 - 지역 (시+구)
 - 설명
 
+```
+{
+  "places": {
+    {
+      "place_id": Integer,
+      "name": String,
+      "category": String,
+      "location": String,
+      "description": String
+    },
+    ...
+  }
+}
+```
+
 의문점:
 
 - '전체 유형'의 정렬 기준은 화면 정의서에 의하면 더미 값임. 더미 값이 맞는지?
