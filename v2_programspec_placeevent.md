@@ -39,10 +39,36 @@
 
 응답 본문으로 필요한 값:
 
+보관한 장소의
+- 이름
+- 카테고리
+- 주소 (시 + 구)
+- 상세 주소 (도로명주소)
+- 좌표 (위도, 경도)
+- AI 장소 요약
+- 해당 장소가 발견된 콘텐츠들의 링크
+- 저장일
+
 응답 본문 설명
 
 ```
-응답 JSON 예시
+{
+    "place_id": Integer,
+    "name": String,
+    "category": String,
+    "address": String,
+    "road_address": String,
+    "coordinate": {
+        "lat": Float,
+        "lng": Float
+    },
+    "description": String,
+    "linked": {
+        "https://youtube.com/watch/...",
+        ...
+    },
+    "saved_at": Date ("YYYY-MM-DD")
+}
 ```
 
 - 보관한 이벤트 보관함에서 제거 API(`DELETE`)
