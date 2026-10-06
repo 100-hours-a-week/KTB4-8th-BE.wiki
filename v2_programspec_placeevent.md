@@ -7,7 +7,7 @@
 
 ### 필요한 API
 
-- 보관한 장소 상세 조회(`GET /api/v2/member/saved-journey/{placeId}`)
+- 보관한 장소 상세 조회(`GET /api/v2/member/saved-journey/places/{placeId}`)
 
 응답 본문으로 필요한 값:
 
@@ -43,7 +43,7 @@
 }
 ```
 
-- 보관한 장소 보관함에서 제거(`DELETE /api/v2/member/saved-journey/{placeId}`)
+- 보관한 장소 보관함에서 제거(`DELETE /api/v2/member/saved-journey/places/{placeId}`)
 
 ### 의문점
 
@@ -53,7 +53,7 @@
 
 ### 필요한 API
 
-- 보관한 이벤트 상세 조회 API(`GET /api/v2/member/saved-journey/{eventId}`)
+- 보관한 이벤트 상세 조회 API(`GET /api/v2/member/saved-journey/events/{eventId}`)
 
 응답 본문으로 필요한 값:
 
@@ -90,6 +90,6 @@
 }
 ```
 
-- 보관한 이벤트 보관함에서 제거 API(`DELETE /api/v2/member/saved-journey/{eventId}`)
+- 보관한 이벤트 보관함에서 제거 API(`DELETE /api/v2/member/saved-journey/events/{eventId}`)
 
 ### 의문점
