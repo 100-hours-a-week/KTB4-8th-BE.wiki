@@ -76,7 +76,7 @@
     "end_date": Date ("YYYY-MM-DD"),
     "category": String,
     "place_name": String,
-    "address_sg": String,
+    "address_sg": String (시 + 구),
     "address_road": String,
     "coordinate": {
         "lat": Float,
