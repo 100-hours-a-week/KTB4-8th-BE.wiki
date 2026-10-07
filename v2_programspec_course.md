@@ -27,15 +27,19 @@
   "name": String,
   "duration_hours": Integer,
   "stops": {
-    "stop_id": Integer,
-    "name": String,
-    "type": String,
-    "category": String,
-    "coordinate" (Nullable): {
-      "lat": Float,
-      "lng": Float
-    },
-    "is_available": Boolean
+    "count": Integer,
+    "items": {
+      "sequence": Integer,
+      "stop_id": Integer,
+      "name": String,
+      "type": String,
+      "category": String,
+      "coordinate" (Nullable): {
+        "lat": Float,
+        "lng": Float
+      },
+      "is_available": Boolean
+    }
   }
 }
 ```
