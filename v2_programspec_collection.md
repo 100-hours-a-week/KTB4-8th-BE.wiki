@@ -150,7 +150,8 @@
             "name": String,
             "type": String,
             "category": String,
-            ("is_ended": Boolean (이벤트일 때만))
+            "start_date": Date("YYYY-MM-DD", Nullable(type="event"가 아닐 시)),
+            "end_date": Date("YYYY-MM-DD", Nullable(type="event"가 아닐 시))
           },
           ...
         }
