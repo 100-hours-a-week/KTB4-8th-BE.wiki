@@ -32,8 +32,8 @@
       "place_id": Integer,
       "name": String,
       "category": String,
-      "address_sg": String (시 + 구),
-      "description": String
+      "description": String,
+      "address_sg": String (시 + 구)
     },
     ...
   }
@@ -64,11 +64,13 @@
 각 이벤트의
 
 - 보관함 ID (링크 제공용)
+- 이름
+- 카테고리
+- 설명
 - 시작일 (미정 가능)
 - 마감일 (미정 가능)
 - 진행될 장소명 (건물명 or 지역명 등... 매우 자유로움)
 - 진행될 장소의 주소 (시+구)
-- 설명
 
 ```
 {
@@ -76,13 +78,14 @@
     {
       "event_id": Integer,
       "name": String,
+      "category": String,
+      "description": String,
       "start_date": Date("yyyy-mm-dd", Nullable),
       "end_date": Date("yyyy-mm-dd", Nullable),
       "place" : {
         "name": String,
-        "address_sg": String(시 + 구),
+        "address_sg": String(시 + 구)
       }
-      "description": String
     },
     ...
   }
