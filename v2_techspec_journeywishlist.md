@@ -16,7 +16,7 @@
 - 여행 위시리스트에서 여행 코스 제거 API
 
 ### 여행 위시리스트에 여행 코스 보관 API
-- API 명세: `POST /api/v2/member/journey-wishlist/courses`
+- API 명세: `POST /api/v2/member/journey-wishlist/outing-courses`
 
 - 권한
   - 로그인한 사용자 (유효하며 블랙리스트에 등재되지 않은 액세스 토큰 보유)
