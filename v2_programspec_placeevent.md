@@ -35,7 +35,7 @@
         "lng": Float
     },
     "description": String,
-    "featured_videos": {
+    "featured_videos_link": {
         "https://youtube.com/watch/...",
         ...
     },
