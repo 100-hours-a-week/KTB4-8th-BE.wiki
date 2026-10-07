@@ -6,16 +6,16 @@
 
 ### 목차
 
-- 보관함에 코스 보관 API
-- 보관함 조회 API
-- 보관한 장소 상세 조회 API
-- 보관한 이벤트 상세 조회 API
-- 보관한 코스 상세 조회 API
-- 보관한 장소 보관함에서 제거 API
-- 보관한 이벤트 보관함에서 제거 API
-- 보관한 코스 보관함에서 제거 API
+- 여행 위시리스트에 여행 코스 추가 API
+- 여행 위시리스트 조회 API
+- 여행 위시리스트에 추가한 장소 상세 조회 API
+- 여행 위시리스트에 추가한 이벤트 상세 조회 API
+- 여행 위시리스트에 추가한 여행 코스 상세 조회 API
+- 여행 위시리스트에서 장소 제거 API
+- 여행 위시리스트에서 이벤트 제거 API
+- 여행 위시리스트에서 여행 코스 제거 API
 
-### 보관함에 코스 보관 API
+### 여행 위시리스트에 여행 코스 보관 API
 - API 명세: `POST /api/v2/member/saved-journey/courses`
 
 - 관여 엔티티: 여행 위시리스트
@@ -33,27 +33,74 @@
   - 트랜잭션 관리
     - 엔티티 생성 및 Repository 저장은 원자적으로 처리되어야 함
 
-### 보관함 조회 API
+### 여행 위시리스트 조회 API
 - API 명세: `GET /api/v2/member/saved-journey`
-- 구현 상세:
-  - 요청 파라미터:
+
+- 구현 상세
+  - 요청 파라미터
     - type
     - 
 
-### 보관한 장소 상세 조회 API
+  - 처리 로직
+
+  - 트랜잭션 관리
+
+### 여행 위시리스트에 추가한 장소 상세 조회 API
 - API 명세: `GET /api/v2/member/saved-journey/places/{placeId}`
 
-### 보관한 이벤트 상세 조회 API
+- 관여 엔티티: 
+
+- 구현 상세
+  - 처리 로직
+
+  - 트랜잭션 관리
+
+### 여행 위시리스트에 추가한 이벤트 상세 조회 API
 - API 명세: `GET /api/v2/member/saved-journey/events/{eventId}`
 
-### 보관한 코스 상세 조회 API
+- 관여 엔티티: 
+
+- 구현 상세
+  - 처리 로직
+
+  - 트랜잭션 관리
+
+### 여행 위시리스트에 추가한 여행 코스 상세 조회 API
 - API 명세: `GET /api/v2/member/saved-journey/courses/{courseId}`
 
-### 보관한 장소 보관함에서 제거 API
+- 관여 엔티티: 
+
+- 구현 상세
+  - 처리 로직
+
+  - 트랜잭션 관리
+
+### 여행 위시리스트에서 장소 제거 API
 - API 명세: `DELETE /api/v2/member/saved-journey/places/{placeId}`
 
-### 보관한 이벤트 보관함에서 제거 API
+- 관여 엔티티: 
+
+- 구현 상세
+  - 처리 로직
+
+  - 트랜잭션 관리
+
+### 여행 위시리스트에서 이벤트 제거 API
 - API 명세: `DELETE /api/v2/member/saved-journey/events/{eventId}`
 
-### 보관한 코스 보관함에서 제거 API
+- 관여 엔티티: 
+
+- 구현 상세
+  - 처리 로직
+
+  - 트랜잭션 관리
+
+### 여행 위시리스트에서 여행 코스 제거 API
 - API 명세: `DELETE /api/v2/member/saved-journey/courses/{courseId}`
+
+- 관여 엔티티: 
+
+- 구현 상세
+  - 처리 로직
+
+  - 트랜잭션 관리
