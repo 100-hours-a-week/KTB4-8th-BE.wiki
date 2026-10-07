@@ -5,3 +5,4 @@
 | 일자 | | *_date |
 | 일시 | | *_datetime |
 | Type - Category | | |
+| 리소스_설명_형식 |
