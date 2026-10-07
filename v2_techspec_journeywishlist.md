@@ -26,9 +26,9 @@
     - 코스 ID(`course_id`): Not Null
 
   - 처리 로직
-    0. 요청 본문 유효성 검증 결과 실패 시 422 오류 반환 ("INVALID_COURSE_ID", "유효하지 않은 코스 ID입니다.")
     1. `course_id`를 통해 해당 여행 코스의 존재 여부 확인
-      1-1. 존재하지 않을 시 404 오류 반환 ("COURSE_NOT_FOUND", "존재하지 않는 코스입니다.")
+      1-1. 요청 본문 유효성 검증 결과 실패 시 422 오류 반환 ("INVALID_COURSE_ID", "유효하지 않은 코스 ID입니다.")
+      1-2. 코스 조회 결과 존재하지 않을 시 404 오류 반환 ("COURSE_NOT_FOUND", "존재하지 않는 코스입니다.")
     2. 액세스 토큰에서 회원 id 추출
     3. 현재 시간과 `type='place'`로 여행 위시리스트 엔티티 생성 (member_id, type="place", course_id, save_datetime)
     4. Repository에 저장
