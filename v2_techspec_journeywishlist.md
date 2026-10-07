@@ -18,17 +18,21 @@
 ### 여행 위시리스트에 여행 코스 보관 API
 - API 명세: `POST /api/v2/member/journey-wishlist/courses`
 
-- 관여 엔티티: 여행 위시리스트 요소, 여행 코스
+- 권한
+  - 로그인한 사용자 (유효하며 블랙리스트에 등재되지 않은 액세스 토큰 보유)
 
 - 구현 상세
   - 요청 본문
-    - 코스 ID(`course_id`)
+    - 코스 ID(`course_id`): Not Null
 
   - 처리 로직
-    1. `course_id`를 통해 해당 여행 코스의 존재 여부 확인 (없을 시 404)
+    0. 요청 본문 유효성 검증 결과 실패 시 422 오류 반환 ("INVALID_COURSE_ID", "유효하지 않은 코스 ID입니다.")
+    1. `course_id`를 통해 해당 여행 코스의 존재 여부 확인
+      1-1. 존재하지 않을 시 404 오류 반환 ("COURSE_NOT_FOUND", "존재하지 않는 코스입니다.")
     2. 액세스 토큰에서 회원 id 추출
-    3. 현재 시간과 `type='place'`로 여행 위시리스트 엔티티 생성
+    3. 현재 시간과 `type='place'`로 여행 위시리스트 엔티티 생성 (member_id, type="place", course_id, save_datetime)
     4. Repository에 저장
+      4-1. 만약 저장 중 해당 코스가 기존에 저장된 코스와 중복인 경우 409 오류 반환 ("COURSE_DUPLICATE", "기존에 저장된 코스와 중복됩니다.")
 
   - 트랜잭션 관리
     - 엔티티 생성 및 Repository 저장은 원자적으로 처리되어야 함
