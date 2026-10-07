@@ -12,7 +12,7 @@ v2
    - [채팅](v2_techspec_chat)
    - [추천](v2_techspec_recommendation)
    - [유튜브 분석](v2_techspec_youtubeanalyze)
-   - [여행 위시리스트](v2_techspec_savedjourney)
+   - [여행 위시리스트](v2_techspec_journeywishlist)
  - [프로그램 정의서](v2_programspec)
    - [보관함 조회 페이지](v2_programspec_collection)
    - [보관한 장소/이벤트 상세 페이지](v2_programspec_placeevent)
