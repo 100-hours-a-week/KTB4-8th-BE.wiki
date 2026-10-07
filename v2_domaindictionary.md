@@ -6,5 +6,5 @@
 | 일시 | | *_datetime |
 | Type - Category | | |
 | 리소스_설명_형식 | | |
-| 리소스명이 ...s라면 무조건 List | |
+| List 타입의 리소스에는 반드시 복수임을 유추할 수 있는 이름 사용 | |
 | id, name, category, description | |
