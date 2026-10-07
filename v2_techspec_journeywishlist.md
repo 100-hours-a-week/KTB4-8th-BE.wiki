@@ -46,7 +46,7 @@
 - 구현 상세
   - 요청 파라미터
     - `type` (`String`: 'place', 'event', 'outingCourse' 중 하나)
-    - `filterBy` (`String`: `location`(`type` = `place` 또는 `outingCourse`인 경우에만 유효), `ongoing`(`type` = `event`인 경우에만 유효))
+    - `filterBy` (`String`: `location`(`type` = `place` 또는 `outingCourse`인 경우에만 유효), `ongoing`(`type` = `event`인 경우에만 유효) 중 하나)
 
   - 처리 로직
 
