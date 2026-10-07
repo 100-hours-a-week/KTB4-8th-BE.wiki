@@ -126,7 +126,7 @@
      3. Repository에서 `eventId`가 가리키는 행사 삭제
 
 ### 여행 위시리스트에서 여행 코스 제거 API
-- API 명세: `DELETE /api/v2/member/journey-wishlist/courses/{courseId}`
+- API 명세: `DELETE /api/v2/member/journey-wishlist/outing-courses/{outingCourseId}`
 
 - 권한
   - 로그인한 사용자
