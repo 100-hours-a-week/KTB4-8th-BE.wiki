@@ -146,7 +146,7 @@
         "items": {
           {
             "sequence": Integer,
-            "id": Integer,
+            "stop_id": Integer,
             "name": String,
             "type": String,
             "category": String,
