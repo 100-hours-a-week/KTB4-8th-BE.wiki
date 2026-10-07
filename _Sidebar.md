@@ -1,8 +1,10 @@
 v1
 
 v2
- - [도메인 사전](v2_domaindictionary)
  - [작업 내용](v2_tasks)
+ - [도메인 사전](v2_domaindictionary)
+ - ERD
+   - [여행 코스](v2_erd_course)
  - [API 명세서](v2_apidocs)
  - [도메인 테크스펙](v2_techspec)
    - [인증/인가](v2_techspec_auth)
