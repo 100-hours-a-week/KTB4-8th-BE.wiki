@@ -16,7 +16,7 @@
 - 여행 위시리스트에서 여행 코스 제거 API
 
 ### 여행 위시리스트에 여행 코스 보관 API
-- API 명세: `POST /api/v2/member/saved-journey/courses`
+- API 명세: `POST /api/v2/member/journey-wishlist/courses`
 
 - 관여 엔티티: 여행 위시리스트
 
@@ -34,7 +34,7 @@
     - 엔티티 생성 및 Repository 저장은 원자적으로 처리되어야 함
 
 ### 여행 위시리스트 조회 API
-- API 명세: `GET /api/v2/member/saved-journey`
+- API 명세: `GET /api/v2/member/journey-wishlist`
 
 - 구현 상세
   - 요청 파라미터
@@ -46,7 +46,7 @@
   - 트랜잭션 관리
 
 ### 여행 위시리스트에 추가한 장소 상세 조회 API
-- API 명세: `GET /api/v2/member/saved-journey/places/{placeId}`
+- API 명세: `GET /api/v2/member/journey-wishlist/places/{placeId}`
 
 - 관여 엔티티: 
 
@@ -56,7 +56,7 @@
   - 트랜잭션 관리
 
 ### 여행 위시리스트에 추가한 이벤트 상세 조회 API
-- API 명세: `GET /api/v2/member/saved-journey/events/{eventId}`
+- API 명세: `GET /api/v2/member/journey-wishlist/events/{eventId}`
 
 - 관여 엔티티: 
 
@@ -66,7 +66,7 @@
   - 트랜잭션 관리
 
 ### 여행 위시리스트에 추가한 여행 코스 상세 조회 API
-- API 명세: `GET /api/v2/member/saved-journey/courses/{courseId}`
+- API 명세: `GET /api/v2/member/journey-wishlist/courses/{courseId}`
 
 - 관여 엔티티: 
 
@@ -76,7 +76,7 @@
   - 트랜잭션 관리
 
 ### 여행 위시리스트에서 장소 제거 API
-- API 명세: `DELETE /api/v2/member/saved-journey/places/{placeId}`
+- API 명세: `DELETE /api/v2/member/journey-wishlist/places/{placeId}`
 
 - 관여 엔티티: 
 
@@ -86,7 +86,7 @@
   - 트랜잭션 관리
 
 ### 여행 위시리스트에서 이벤트 제거 API
-- API 명세: `DELETE /api/v2/member/saved-journey/events/{eventId}`
+- API 명세: `DELETE /api/v2/member/journey-wishlist/events/{eventId}`
 
 - 관여 엔티티: 
 
@@ -96,7 +96,7 @@
   - 트랜잭션 관리
 
 ### 여행 위시리스트에서 여행 코스 제거 API
-- API 명세: `DELETE /api/v2/member/saved-journey/courses/{courseId}`
+- API 명세: `DELETE /api/v2/member/journey-wishlist/courses/{courseId}`
 
 - 관여 엔티티: 
 
