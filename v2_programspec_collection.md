@@ -78,8 +78,10 @@
       "name": String,
       "start_date": Date("yyyy-mm-dd", Nullable),
       "end_date": Date("yyyy-mm-dd", Nullable),
-      "place_name": String,
-      "address_sg": String(시 + 구),
+      "place" : {
+        "name": String,
+        "address_sg": String(시 + 구),
+      }
       "description": String
     },
     ...
@@ -134,17 +136,19 @@
       "course_id": Integer,
       "name": String,
       "address_sg": String (시 + 구),
-      "elements_count": Integer,
       "duration_hours": Integer,
       "save_date": Date("YYYY-MM-DD"),
-      "elements": {
-        {
-          "sequence": Integer,
-          "name": String,
-          "category": String,
-          ("is_ended": Boolean (이벤트일 때만))
-        },
-        ...
+      "stops": {
+        "count": Integer,
+        "items": {
+          {
+            "sequence": Integer,
+            "name": String,
+            "category": String,
+            ("is_ended": Boolean (이벤트일 때만))
+          },
+          ...
+        }
       } 
     },
     ...
