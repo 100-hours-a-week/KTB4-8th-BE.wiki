@@ -18,7 +18,7 @@
 
 ```
 {
-    "services": {
+    "services_connected": {
         "name": String,
         "last_job_datetime": Date ("YYYY-MM-DD HH:mm:ss")
     }
