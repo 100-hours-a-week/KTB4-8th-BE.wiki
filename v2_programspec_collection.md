@@ -54,10 +54,10 @@
 
 ### 필요한 API
 
-- 보관한 이벤트 조회 API(`GET /api/v2/member/saved-journey?type=event&enableInvalid=true`)
+- 보관한 이벤트 조회 API(`GET /api/v2/member/saved-journey?type=event&enableEnded=true`)
 
   - type: 장소, 이벤트, 코스 (String)
-  - enableInvalid: 지난 이벤트를 표시할 지 여부 (Boolean)
+  - enableEnded: 지난 이벤트를 표시할 지 여부 (Boolean)
 
 응답 본문으로 필요한 값: 
 
