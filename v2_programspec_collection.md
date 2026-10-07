@@ -134,8 +134,8 @@
       "course_id": Integer,
       "name": String,
       "address_sg": String (시 + 구),
-      "element_count": Integer,
-      "total_duration_hours": Integer,
+      "elements_count": Integer,
+      "duration_hours": Integer,
       "save_date": Date("YYYY-MM-DD"),
       "elements": {
         {
