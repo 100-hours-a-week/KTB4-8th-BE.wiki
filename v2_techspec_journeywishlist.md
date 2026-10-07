@@ -22,7 +22,7 @@
 - 여행 위시리스트에서 여행 코스 제거 API
 
 ### 여행 위시리스트에 여행 코스 보관 API
-- [API 명세](v2_apidocs_saveoutingcourse): `POST /api/v2/member/journey-wishlist/outing-courses`
+- [API 명세](v2_apidocs_saveoutingcourse): `POST /api/v2/member/outing-wishlist/outing-courses`
 
 - 권한
   - 로그인한 사용자 (유효하며 블랙리스트에 등재되지 않은 액세스 토큰 보유)
@@ -44,7 +44,7 @@
     - 엔티티 생성 및 Repository 저장은 원자적으로 처리되어야 함
 
 ### 여행 위시리스트 조회 API
-- API 명세: `GET /api/v2/member/journey-wishlist`
+- API 명세: `GET /api/v2/member/outing-wishlist`
 
 - 권한
   - 로그인한 사용자 (유효하며 블랙리스트에 등재되지 않은 액세스 토큰 보유)
@@ -65,7 +65,7 @@
     4. 검색 결과가 0건일 시, 빈 리스트 반환
 
 ### 여행 위시리스트에 추가한 장소 상세 조회 API
-- API 명세: `GET /api/v2/member/journey-wishlist/places/{placeId}`
+- API 명세: `GET /api/v2/member/outing-wishlist/places/{placeId}`
 
 - 권한
   - 로그인한 사용자
@@ -78,7 +78,7 @@
      3. Repository에서 `placeId`가 가리키는 장소 조회 후 반환
 
 ### 여행 위시리스트에 추가한 행사 상세 조회 API
-- API 명세: `GET /api/v2/member/journey-wishlist/events/{eventId}`
+- API 명세: `GET /api/v2/member/outing-wishlist/events/{eventId}`
 
 - 권한
   - 로그인한 사용자
@@ -91,7 +91,7 @@
      3. Repository에서 `eventId`가 가리키는 행사 조회 후 반환
 
 ### 여행 위시리스트에 추가한 여행 코스 상세 조회 API
-- API 명세: `GET /api/v2/member/journey-wishlist/outing-courses/{outingCourseId}`
+- API 명세: `GET /api/v2/member/outing-wishlist/outing-courses/{outingCourseId}`
 
 - 권한
   - 로그인한 사용자
@@ -104,7 +104,7 @@
      3. Repository에서 `outingCourseId`가 가리키는 여행 코스 조회 후 반환
 
 ### 여행 위시리스트에서 장소 제거 API
-- API 명세: `DELETE /api/v2/member/journey-wishlist/places/{placeId}`
+- API 명세: `DELETE /api/v2/member/outing-wishlist/places/{placeId}`
 
 - 권한
   - 로그인한 사용자
@@ -118,7 +118,7 @@
       3. Repository에서 `placeId`가 가리키는 장소 삭제 (`OutingPlace.delete()`)
 
 ### 여행 위시리스트에서 이벤트 제거 API
-- API 명세: `DELETE /api/v2/member/journey-wishlist/events/{eventId}`
+- API 명세: `DELETE /api/v2/member/outing-wishlist/events/{eventId}`
 
 - 권한
   - 로그인한 사용자
@@ -132,7 +132,7 @@
      3. Repository에서 `eventId`가 가리키는 행사 삭제 (`OutingEvent.delete()`)
 
 ### 여행 위시리스트에서 여행 코스 제거 API
-- API 명세: `DELETE /api/v2/member/journey-wishlist/outing-courses/{outingCourseId}`
+- API 명세: `DELETE /api/v2/member/outing-wishlist/outing-courses/{outingCourseId}`
 
 - 권한
   - 로그인한 사용자
