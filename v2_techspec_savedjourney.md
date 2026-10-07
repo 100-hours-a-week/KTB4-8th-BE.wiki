@@ -18,12 +18,20 @@
 ### 보관함에 코스 보관 API
 - API 명세: `POST /api/v2/member/saved-journey/courses`
 
-- 구현 상세
+- 관여 엔티티: 여행 위시리스트
 
+- 구현 상세
   - 요청 본문
-    - 코스 ID
+    - 코스 ID(`course_id`)
 
   - 처리 로직
+    1. `course_id`를 통해 해당 여행 코스의 존재 여부 확인 (없을 시 404)
+    2. 액세스 토큰에서 회원 id 추출
+    3. 현재 시간과 `type='place'`로 여행 위시리스트 엔티티 생성
+    4. Repository에 저장
+
+  - 트랜잭션 관리
+    - 엔티티 생성 및 Repository 저장은 원자적으로 처리되어야 함
 
 ### 보관함 조회 API
 - API 명세: `GET /api/v2/member/saved-journey`
