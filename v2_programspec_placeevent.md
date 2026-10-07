@@ -28,7 +28,7 @@
     "place_id": Integer,
     "name": String,
     "category": String,
-    "address_sg": String,
+    "address_sg": String (시 + 구),
     "address_road": String,
     "coordinate": {
         "lat": Float,
