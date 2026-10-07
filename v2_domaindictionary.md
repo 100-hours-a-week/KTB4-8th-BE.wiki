@@ -7,4 +7,4 @@
 | Type - Category | | |
 | 리소스_설명_형식 | | |
 | 리소스명이 ...s라면 무조건 List | |
-| name, category, description | |
+| id, name, category, description | |
