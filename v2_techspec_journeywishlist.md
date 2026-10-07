@@ -46,21 +46,29 @@
 ### 여행 위시리스트 조회 API
 - API 명세: `GET /api/v2/member/journey-wishlist`
 
-- 관여 엔티티: 여행 위시리스트 요소, 여행 장소, 여행 이벤트, 여행 코스
+- 권한
+  - 로그인한 사용자 (유효하며 블랙리스트에 등재되지 않은 액세스 토큰 보유)
 
 - 구현 상세
   - 요청 파라미터
-    - `type` (`String`, 'place', 'event', 'course' 중 하나)
-    - `filterBy` (`Boolean`, `type` = 'place', 'course'일 경우만 가능)
-    - `enableEnded` (`Boolean`, `type` = 'event'일 경우만 가능)
+    - `type` (`String`: 'place', 'event', 'course' 중 하나)
+    - `filterBy` (`String`: `location`(`type` = `place` 또는 `course`인 경우에만 유효), `ongoing`(`type` = `event`인 경우에만 유효))
 
   - 처리 로직
-    1. `course_id`를 통해 해당 여행 코스의 존재 여부 확인 (없을 시 404)
-    2. 액세스 토큰에서 회원 id 추출
-    3. 현재 시간과 `type='place'`로 여행 위시리스트 엔티티 생성
-    4. Repository에 저장
 
-  - 트랜잭션 관리
+    0. 요청 파라미터가 유효성 검증 결과 실패 시 422 오류 반환 (`INVALID_TYPE`, `유효하지 않은 분류입니다.` `INVALID_FILTER`, `유효하지 않은 필터 조건입니다.`)
+
+    1. 액세스 토큰에서 회원 id 추출
+
+    2. 회원의 위시리스트 요소 테이블을 (`WHERE member_id = ???`):
+
+        1-1. 장소 테이블을 조인하고, `location`에 따라 한 번 더 필터링 진행한 결과 반환 (`type` = `place`인 경우)
+
+        1-2. 이벤트 테이블을 조인하고, 현재 시간 < `event.end_date`로 필터링 진행한 결과 반환 (`type` = `event`인 경우)
+
+        1-3. 여행 코스 테이블을 조인하고, `location`에 따라 한 번 더 필터링 진행한 결과 반환 (`type` = `course`인 경우)
+
+    3. 검색 결과가 0건일 시, 빈 리스트 반환
 
 ### 여행 위시리스트에 추가한 장소 상세 조회 API
 - API 명세: `GET /api/v2/member/journey-wishlist/places/{placeId}`
