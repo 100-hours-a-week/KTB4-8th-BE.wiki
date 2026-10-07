@@ -26,8 +26,8 @@
   "course_id": Integer,
   "name": String,
   "duration_hours": Integer,
-  "elements": {
-    "element_id": Integer,
+  "stops": {
+    "stop_id": Integer,
     "name": String,
     "type": String,
     "category": String,
