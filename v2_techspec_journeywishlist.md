@@ -29,7 +29,7 @@
 
 - 구현 상세
   - 요청 본문
-    - 코스 ID(`outing_course_id`): Long(`@NotBlank`)
+    - 코스 ID(`outing_course_id`): `Long`(`@NotBlank`)
 
   - 처리 로직
     1. `outing_course_id`를 통해 해당 여행 코스의 존재 여부 확인
