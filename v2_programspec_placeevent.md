@@ -72,9 +72,15 @@
 ```
 {
     "event_id": Integer,
+    "name": Integer,
+    "category": String,
+    "description": String,
+    "videos_featured_link": {
+        "https://youtube.com/watch/...",
+        ...
+    },
     "start_date": Date ("YYYY-MM-DD"),
     "end_date": Date ("YYYY-MM-DD"),
-    "category": String,
     "place": {
       "name": String,
       "address_sg": String (시 + 구),
@@ -83,11 +89,6 @@
         "lat": Float,
         "lng": Float
       },
-    },
-    "description": String,
-    "featured_videos": {
-        "https://youtube.com/watch/...",
-        ...
     }
 }
 ```
