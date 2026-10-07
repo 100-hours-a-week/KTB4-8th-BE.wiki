@@ -17,9 +17,13 @@
 
 ### 보관함에 코스 보관 API
 - API 명세: `POST /api/v2/member/saved-journey/courses`
-- 구현 상세:
-  - 요청 본문:
-    - 
+
+- 구현 상세
+
+  - 요청 본문
+    - 코스 ID
+
+  - 처리 로직
 
 ### 보관함 조회 API
 - API 명세: `GET /api/v2/member/saved-journey`
