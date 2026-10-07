@@ -2,6 +2,12 @@
 
 ## 데이터베이스 스키마
 
+- 주요 테이블
+  - 회원
+  - 여행 위시리스트 요소
+  - 여행 코스
+  - 장소/이벤트
+
 ## API 명세
 
 ### 목차
@@ -54,8 +60,8 @@
     2. 액세스 토큰에서 회원 id 추출
     3. 회원의 위시리스트 요소 테이블을 (`WHERE member_id = ???`):
         - 장소 테이블을 조인하고, `location`에 따라 한 번 더 필터링 진행한 결과 반환 (`type` = `place`인 경우)
-        - 이벤트 테이블을 조인하고, `현재 시간 < event.end_date`로 필터링 진행한 결과 반환 (`type` = `event`인 경우)
-        - 여행 코스 테이블을 조인하고, `location`에 따라 한 번 더 필터링 진행한 결과 반환 (`type` = `outingCourse`인 경우
+        - 이벤트 테이블을 조인하고, `현재 시간 < event.end_datetime`로 필터링 진행한 결과 반환 (`type` = `event`인 경우)
+        - 여행 코스 테이블을 조인하고, `location`에 따라 한 번 더 필터링 진행한 결과 반환 (`type` = `outingCourse`인 경우)
     4. 검색 결과가 0건일 시, 빈 리스트 반환
 
 ### 여행 위시리스트에 추가한 장소 상세 조회 API
@@ -134,7 +140,7 @@
 - 구현 상세
   - Soft Delete 정책
   - 처리 로직
-     1. `courseId`의 유효성 검사 결과 실패 시 422 오류 반환(`INVALID_OUTING_COURSE_ID`, `유효하지 않은 여행 코스 ID입니다.`)
-     2. `courseId`의 존재 여부 확인
+     1. `outingCourseId`의 유효성 검사 결과 실패 시 422 오류 반환(`INVALID_OUTING_COURSE_ID`, `유효하지 않은 여행 코스 ID입니다.`)
+     2. `outingCourseId`의 존재 여부 확인
          - 존재하지 않을 시 404 오류 반환(`"OUTING_COURSE_NOT_FOUND"`, `"여행 코스를 찾을 수 없습니다."`)
      3. Repository에서 `outingCourseId`가 가리키는 여행 코스 삭제
