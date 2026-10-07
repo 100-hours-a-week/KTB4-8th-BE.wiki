@@ -75,12 +75,14 @@
     "start_date": Date ("YYYY-MM-DD"),
     "end_date": Date ("YYYY-MM-DD"),
     "category": String,
-    "place_name": String,
-    "address_sg": String (시 + 구),
-    "address_road": String,
-    "coordinate": {
+    "place": {
+      "name": String,
+      "address_sg": String (시 + 구),
+      "address_road": String,
+      "coordinate": {
         "lat": Float,
         "lng": Float
+      },
     },
     "description": String,
     "featured_videos": {
