@@ -146,7 +146,9 @@
         "items": {
           {
             "sequence": Integer,
+            "id": Integer,
             "name": String,
+            "type": String,
             "category": String,
             ("is_ended": Boolean (이벤트일 때만))
           },
