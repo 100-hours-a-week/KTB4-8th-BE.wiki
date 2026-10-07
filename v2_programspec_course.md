@@ -25,14 +25,16 @@
 {
   "course_id": Integer,
   "name": String,
-  "total_duration_hours": Integer,
+  "duration_hours": Integer,
   "elements": {
-    "coordinate": {
+    "element_id": Integer,
+    "name": String,
+    "type": String,
+    "category": String,
+    "coordinate" (Nullable): {
       "lat": Float,
       "lng": Float
     },
-    "name": String,
-    "category": String,
     "is_available": Boolean
   }
 }
