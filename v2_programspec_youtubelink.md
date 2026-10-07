@@ -19,10 +19,10 @@
 ```
 {
     "email": String,
-    "connection_status": String,
-    "last_sync_datetime": Date ("YYYY-MM-DD HH:mm:ss"),
-    "fetched_videos_count": Integer,
-    "pending_videos_count": Integer
+    "status": String,
+    "last_job_datetime": Date ("YYYY-MM-DD HH:mm:ss"),
+    "videos_fetched_count": Integer,
+    "videos_pending_count": Integer
 }
 ```
 
