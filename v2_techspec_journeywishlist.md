@@ -102,7 +102,7 @@
             ...
           }
           ```
-      - `filterBy`: `OutingWishlistEntryFilterBy`(`location`(`type` = `place` 또는 `outingCourse`인 경우에만 유효), `ongoing`(`type` = `event`인 경우에만 유효) 중 하나, `required = false`)
+      - `filterBy`: `OutingWishlistEntryFilterBy`(`location`(`type` = `place` 또는 `outingCourse`인 경우에만 유효), `ongoing`(`type` = `event`인 경우에만 유효) 중 하나, `@NotBlank`, `required = false`)
         - ```java
           public enum OutingWishlistEntryFilterBy {
             LOCATION("location"),
