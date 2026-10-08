@@ -52,10 +52,10 @@
     6. Repository에 저장
          - 만약 저장 중 해당 코스가 기존에 저장된 코스와 중복인 경우 409 오류 반환
            - (`"OUTING_COURSE_DUPLICATE", "기존에 저장된 코스와 중복됩니다."`)
-           - ```
-               ...Repository.findByMemberIdAndOutingCourseId()
-                   .ifPresent(() -> new OutingCourseDuplicateException());
-               ...Repository.save(...);
+           - ```java
+             ...Repository.findByMemberIdAndOutingCourseId()
+                 .ifPresent(() -> new OutingCourseDuplicateException());
+             ...Repository.save(...);
              ```
 
   - 트랜잭션 관리
