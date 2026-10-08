@@ -87,9 +87,9 @@
             ...
           }
           ```
-      - `filterBy`: `WishlistFilterType`(`location`(`type` = `place` 또는 `outingCourse`인 경우에만 유효), `ongoing`(`type` = `event`인 경우에만 유효) 중 하나, `@Nullable`)
+      - `filterBy`: `WishlistFilterBy`(`location`(`type` = `place` 또는 `outingCourse`인 경우에만 유효), `ongoing`(`type` = `event`인 경우에만 유효) 중 하나, `@Nullable`)
         - ```java
-          public enum WishlistFilterType {
+          public enum WishlistFilterBy {
             LOCATION("location"),
             ONGOING("ongoing")
 
