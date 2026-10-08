@@ -76,7 +76,7 @@
 - 구현 상세
   - 요청
     - 파라미터 (`@Valid @RequestParam`)
-      - `type`: OutingGuideType (defaultValue = "place")
+      - `type`: `OutingGuideType` `(defaultValue = "place")`
         - ```java
           public enum OutingGuideType { 
             PLACE("place"), 
