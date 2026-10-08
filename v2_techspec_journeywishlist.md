@@ -38,11 +38,14 @@
   - 처리 로직
     1. 요청 본문 유효성 검증, 실패 시 422 오류 반환
         - `"INVALID_OUTING_COURSE_ID"`, `"유효하지 않은 코스 ID입니다."`
+
     2. 액세스 토큰에서 회원 id 추출
         - `Long.valueOf(jwt.getSubject)`
+
     3. 서비스 계층에 요청
         - `member_id`
         - `...Request`
+
     4. `outing_course_id`를 통해 Repository에 해당 여행 코스의 존재 여부 확인
         - 여행 코스가 존재하는 지 확인, 존재하지 않을 시 404 오류 반환 
            - `"OUTING_COURSE_NOT_FOUND"`, `"여행 코스를 찾을 수 없습니다."`
@@ -50,8 +53,10 @@
              .findById(outing_course_id).orElseThrow(() -> new OutingCourseNotFoundException())
              ```
            - 코스는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
+
     5. 여행 위시리스트 엔티티 생성 `(member_id, type="place", outing_course_id, save_datetime)`
         - `(member_id, outing_course_id, Instant.now())`
+
     6. Repository에 저장
          - 만약 저장 중 해당 코스가 기존에 저장된 코스와 중복인 경우 409 오류 반환
            - `"OUTING_COURSE_DUPLICATE"`, `"기존에 저장된 코스와 중복됩니다."`
@@ -100,20 +105,24 @@
     1. 요청 파라미터가 유효성 검증, 실패 시 422 오류 반환
         - `"INVALID_TYPE"`, `"유효하지 않은 분류입니다."`
         - `"INVALID_FILTER"`, `"유효하지 않은 필터 조건입니다."`
+
     2. 액세스 토큰에서 회원 id 추출
         - ```java
           Long.valueOf(jwt.getSubject)
           ```
+
     3. 서비스 계층에 요청
         - `memberId`
         - `type`
         - `filterBy`
+
     4. 회원의 위시리스트 요소 테이블과 (`WHERE member_id = ???`):
         - 장소 테이블을 조인하고, `location`에 따라 한 번 더 필터링 진행한 결과 반환 (`type` = `place`인 경우)
         - 행사 테이블을 조인하고, `현재 시간 < event.end_datetime`로 필터링 진행한 결과 반환 (`type` = `event`인 경우)
         - 여행 코스 테이블을 조인하고, `location`에 따라 한 번 더 필터링 진행한 결과 반환 (`type` = `outingCourse`인 경우)
         - 장소, 행사, 여행 코스는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
         - QueryDSL 필요?
+
     5. 검색 결과가 0건일 시, 빈 리스트 반환
 
 ### 여행 위시리스트에 추가한 장소 상세 조회 API
@@ -133,13 +142,19 @@
   - 처리 로직
      1. `placeId`의 유효성 검증, 실패 시 422 오류 반환
          - `"INVALID_PLACE_ID"`, `"유효하지 않은 장소 ID입니다."`
-     2. `placeId`의 존재 여부 확인, 존재하지 않을 시 404 오류 반환
+
+     2. 서비스 계층에 요청
+         - `memberId`
+         - `placeId`
+
+     3. `placeId`의 존재 여부 확인, 존재하지 않을 시 404 오류 반환
          - `"PLACE_NOT_FOUND"`, `"장소를 찾을 수 없습니다."`
          - ```java
            ...Repository.findById(placeId).orElseThrow(() -> new PlaceNotFoundException())
            ```
          - 장소는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
-     3. Repository에서 `placeId`가 가리키는 장소 조회 후 반환
+
+     4. Repository에서 `placeId`가 가리키는 장소 조회 후 반환
 
 ### 여행 위시리스트에 추가한 행사 상세 조회 API
 
@@ -158,13 +173,19 @@
   - 처리 로직
      1. `eventId`의 유효성 검증, 실패 시 422 오류 반환
          - `"INVALID_EVENT_ID"`, `"유효하지 않은 행사 ID입니다."`
-     2. `eventId`의 존재 여부 확인, 존재하지 않을 시 404 오류 반환
+
+     2. 서비스 계층에 요청
+         - `memberId`
+         - `eventId`
+
+     3. `eventId`의 존재 여부 확인, 존재하지 않을 시 404 오류 반환
          - `"EVENT_NOT_FOUND"`, `"행사를 찾을 수 없습니다."`
          - ```java
            ...Repository.findById(eventId).orElseThrow(() -> new EventNotFoundException())
            ```
          - 행사는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
-     3. Repository에서 `eventId`가 가리키는 행사 조회 후 반환
+
+     4. Repository에서 `eventId`가 가리키는 행사 조회 후 반환
 
 ### 여행 위시리스트에 추가한 여행 코스 상세 조회 API
 
@@ -181,15 +202,21 @@
 
 - 구현 상세
   - 처리 로직
-     1. `courseId`의 유효성 검증, 실패 시 422 오류 반환
+     1. `outingCourseId`의 유효성 검증, 실패 시 422 오류 반환
          - `"INVALID_OUTING_COURSE_ID"`, `"유효하지 않은 여행 코스 ID입니다."`
-     2. `courseId`의 존재 여부 확인, 존재하지 않을 시 404 오류 반환
+
+     2. 서비스 계층에 요청
+         - `memberId`
+         - `outingCourseId`
+
+     3. `outingCourseId`의 존재 여부 확인, 존재하지 않을 시 404 오류 반환
          - `"OUTING_COURSE_NOT_FOUND"`, `"여행 코스를 찾을 수 없습니다."`
          - ```java
-           ...Repository.findById(courseId).orElseThrow(() -> new OutingCourseNotFoundException)
+           ...Repository.findById(outingCourseId).orElseThrow(() -> new OutingCourseNotFoundException)
            ```
          - 여행 코스는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
-     3. Repository에서 `outingCourseId`가 가리키는 여행 코스 조회 후 반환
+
+     4. Repository에서 `outingCourseId`가 가리키는 여행 코스 조회 후 반환
 
 ### 여행 위시리스트에서 장소 제거 API
 
@@ -208,16 +235,19 @@
   - 처리 로직
       1. `placeId`의 유효성 검증, 실패 시 422 오류 반환
          - `"INVALID_PLACE_ID"`, `"유효하지 않은 장소 ID입니다."`
+
       2. 서비스 계층에 요청
          - `memberId`
          - `placeId`
-      2. `placeId`의 존재 여부 확인, 존재하지 않을 시 404 오류 반환
+
+      3. `placeId`의 존재 여부 확인, 존재하지 않을 시 404 오류 반환
          - `"PLACE_NOT_FOUND"`, `"장소를 찾을 수 없습니다."`
          - ```java
            ...Repository.findById(placeId).orElseThrow(() -> new PlaceNotFoundException())
            ```
          - 장소는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
-      3. Repository에서 `placeId`가 가리키는 장소 삭제
+
+      4. Repository에서 `placeId`가 가리키는 장소 삭제
          - `.delete()`
 
 - 트랜잭션 관리
@@ -240,15 +270,18 @@
   - 처리 로직
      1. `eventId`의 유효성 검증, 실패 시 422 오류 반환
          - `"INVALID_EVENT_ID"`, `"유효하지 않은 행사 ID입니다."`
+
      2. 서비스 계층에 요청
          - `memberId`
          - `eventId`
+
      3. `eventId`의 존재 여부 확인, 존재하지 않을 시 404 오류 반환
          - `"EVENT_NOT_FOUND"`, `"행사를 찾을 수 없습니다."`
          - ```java
            ...Repository.findById(eventId).orElseThrow(() -> new EventNotFoundException())
            ```
          - 행사는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
+
      4. Repository에서 `eventId`가 가리키는 행사 삭제
          - `.delete()`
 
@@ -272,15 +305,18 @@
   - 처리 로직
      1. `outingCourseId`의 유효성 검증, 실패 시 422 오류 반환
          - `"INVALID_OUTING_COURSE_ID"`, `"유효하지 않은 여행 코스 ID입니다."`
+
      2. 서비스 계층에 요청
          - `memberId`
          - `outingCourseId`
+
      3. `outingCourseId`의 존재 여부 확인, 존재하지 않을 시 404 오류 반환
          - `"OUTING_COURSE_NOT_FOUND"`, `"여행 코스를 찾을 수 없습니다."`
          - ```java
            ...Repository.findById(outingCourseId).orElseThrow(() -> new OutingCourseNotFoundException())
            ```
          - 여행 코스는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
+
      4. Repository에서 `outingCourseId`가 가리키는 여행 코스 삭제
          - `.delete()`
 
