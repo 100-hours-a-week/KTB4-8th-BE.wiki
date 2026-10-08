@@ -77,9 +77,9 @@
 - 구현 상세
   - 요청
     - 파라미터 (`@Valid @RequestParam`)
-      - `type`: `WishlistEntryType` `(defaultValue = "place")`
+      - `type`: `OutingWishlistEntryType` `(defaultValue = "place")`
         - ```java
-          public enum WishlistEntryType { 
+          public enum OutingWishlistEntryType { 
             PLACE("place"), 
             EVENT("event"), 
             OUTING_COURSE("outingCourse")
@@ -87,9 +87,9 @@
             ...
           }
           ```
-      - `filterBy`: `WishlistFilterBy`(`location`(`type` = `place` 또는 `outingCourse`인 경우에만 유효), `ongoing`(`type` = `event`인 경우에만 유효) 중 하나, `@Nullable`)
+      - `filterBy`: `OutingWishlistEntryFilterBy`(`location`(`type` = `place` 또는 `outingCourse`인 경우에만 유효), `ongoing`(`type` = `event`인 경우에만 유효) 중 하나, `@Nullable`)
         - ```java
-          public enum WishlistFilterBy {
+          public enum OutingWishlistEntryFilterBy {
             LOCATION("location"),
             ONGOING("ongoing")
 
