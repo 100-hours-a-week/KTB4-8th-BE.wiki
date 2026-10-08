@@ -129,6 +129,9 @@
      3. Repository에서 `eventId`가 가리키는 행사 조회 후 반환
 
 ### 여행 위시리스트에 추가한 여행 코스 상세 조회 API
+
+[목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
+
 - API 명세: `GET /api/v2/member/outing-wishlist/outing-courses/{outingCourseId}`
 
 - 권한
