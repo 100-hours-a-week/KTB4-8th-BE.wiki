@@ -73,25 +73,25 @@
 
 - 구현 상세
   - 요청
-    - 파라미터 (@Valid @RequestParam)
+    - 파라미터 (`@Valid @RequestParam`)
       - `type`: OutingGuideType (defaultValue = "place")
         - ```java
-              public enum OutingGuideType { 
-                PLACE("place"), 
-                EVENT("event"), 
-                OUTING_COURSE("outingCourse");
+          public enum OutingGuideType { 
+            PLACE("place"), 
+            EVENT("event"), 
+            OUTING_COURSE("outingCourse");
 
-                private final String value;
+            private final String value;
 
-                OutingGuideType(String value) {
-                  this.value = value;
-                }
+            OutingGuideType(String value) {
+              this.value = value;
+            }
 
-                @JsonValue
-                public String value() {
-                  return value;
-                }
-              }
+            @JsonValue
+            public String value() {
+              return value;
+            }
+          }
           ```
       - `filterBy`: `String`(`location`(`type` = `place` 또는 `outingCourse`인 경우에만 유효), `ongoing`(`type` = `event`인 경우에만 유효) 중 하나, @Nullable)
   - 처리 로직
