@@ -122,7 +122,7 @@
 - API 명세: `GET /api/v2/member/outing-wishlist/places/{placeId}`
 
 - 요청
-  - Path Parameter (@Valid @PathVariable)
+  - Path Parameter (`@Valid @PathVariable`)
     - `placeId`
 
 - 권한
