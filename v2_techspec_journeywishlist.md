@@ -36,7 +36,10 @@
 
     - 본문 (`@Valid @RequestBody`)
 
-      - `outing_course_id`: `Long`(`@Positive`)
+      - `outing_course_id`: `Long`(`@NotNull` `@Positive`)
+
+        - `HttpMessageNotReadableException`: JSON 역직렬화에 실패한 경우, 특히 필드의 타입 변환에 실패한 경우 (필드가 `Long`의 범위를 벗어난 경우)
+        - `MethodArgumentNotValidException`: 필드가 `@NotNull`, `@Positive` 검증을 통과하지 못한 경우
 
   - 처리 로직
     1. 요청 본문 유효성 검증, 실패 시 422 오류 반환
@@ -111,6 +114,10 @@
             ...
           }
           ```
+        - `MissingServletRequestParameterException`: 필수 파라미터(`type`)가 누락된 경우
+        - `MethodArgumentTypeMismatchException`: 타입 변환에 실패한 경우
+        - `HandlerMethodValidationException`: 유효성 검증을 통과하지 못한 경우
+
   - 처리 로직
     1. 요청 파라미터가 유효성 검증, 실패 시 422 오류 반환
         - `"INVALID_TYPE"`, `"유효하지 않은 분류입니다."`
