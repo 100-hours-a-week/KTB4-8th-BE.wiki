@@ -61,7 +61,7 @@
          - 만약 저장 중 해당 코스가 기존에 저장된 코스와 중복인 경우 409 오류 반환
            - `"OUTING_COURSE_DUPLICATE"`, `"기존에 저장된 코스와 중복됩니다."`
            - ```java
-             ...Repository.findByMemberIdAndOutingCourseId()
+             ...Repository.findByMemberIdAndOutingCourseId(memberId, outingCourseId)
                  .ifPresent(() -> new OutingCourseDuplicateException());
              ...Repository.save(...);
              ```
