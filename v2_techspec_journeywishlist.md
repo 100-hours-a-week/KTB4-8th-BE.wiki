@@ -33,7 +33,7 @@
 - 구현 상세
   - 요청
     - 본문 (`@Valid @RequestBody`)
-      - 코스 ID(`outing_course_id`): `Long`(`@NotBlank`)
+      - `outing_course_id`: `Long`(`@NotBlank`)
 
   - 처리 로직
     1. 요청 본문 유효성 검증, 실패 시 422 오류 반환
@@ -74,8 +74,26 @@
 - 구현 상세
   - 요청
     - 파라미터 (@Valid @RequestParam)
-      - `type` (`String`: `place`(default), `event`, `outingCourse` 중 하나)
-      - `filterBy` (`String`: `location`(`type` = `place` 또는 `outingCourse`인 경우에만 유효), `ongoing`(`type` = `event`인 경우에만 유효) 중 하나, Nullable)
+      - `type`: OutingGuideType (defaultValue = "place")
+        - ```java
+              public enum OutingGuideType { 
+                PLACE("place"), 
+                EVENT("event"), 
+                OUTING_COURSE("outingCourse");
+
+                private final String value;
+
+                OutingGuideType(String value) {
+                  this.value = value;
+                }
+
+                @JsonValue
+                public String value() {
+                  return value;
+                }
+              }
+          ```
+      - `filterBy`: `String`(`location`(`type` = `place` 또는 `outingCourse`인 경우에만 유효), `ongoing`(`type` = `event`인 경우에만 유효) 중 하나, @Nullable)
   - 처리 로직
     1. 요청 파라미터가 유효성 검증, 실패 시 422 오류 반환
         - (`"INVALID_TYPE"`, `유효하지 않은 분류입니다.`)
