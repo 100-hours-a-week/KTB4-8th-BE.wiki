@@ -55,12 +55,12 @@
 
            - `"OUTING_COURSE_NOT_FOUND"`, `"여행 코스를 찾을 수 없습니다."`
            - ```java
-             .findById(outing_course_id).orElseThrow(() -> new OutingCourseNotFoundException())
+             .findById(outingCourseId).orElseThrow(() -> new OutingCourseNotFoundException())
              ```
            - 코스는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
 
     5. 여행 위시리스트 엔티티 생성 `(member_id, type="place", outing_course_id, save_datetime)`
-        - `(member_id, outing_course_id, Instant.now())`
+        - `(memberId, outingCourseId, Instant.now())`
 
     6. Repository에 저장
 
