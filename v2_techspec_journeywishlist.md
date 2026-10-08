@@ -47,7 +47,9 @@
         - `...Request`
 
     4. `outing_course_id`를 통해 Repository에 해당 여행 코스의 존재 여부 확인
+
         - 여행 코스가 존재하는 지 확인, 존재하지 않을 시 404 오류 반환 
+
            - `"OUTING_COURSE_NOT_FOUND"`, `"여행 코스를 찾을 수 없습니다."`
            - ```java
              .findById(outing_course_id).orElseThrow(() -> new OutingCourseNotFoundException())
@@ -58,7 +60,9 @@
         - `(member_id, outing_course_id, Instant.now())`
 
     6. Repository에 저장
+
          - 만약 저장 중 해당 코스가 기존에 저장된 코스와 중복인 경우 409 오류 반환
+
            - `"OUTING_COURSE_DUPLICATE"`, `"기존에 저장된 코스와 중복됩니다."`
            - ```java
              ...Repository.findByMemberIdAndOutingCourseId(memberId, outingCourseId)
@@ -80,8 +84,11 @@
   - 로그인한 사용자 (유효하며 블랙리스트에 등재되지 않은 액세스 토큰 보유)
 
 - 구현 상세
+
   - 요청
+
     - 파라미터 (`@RequestParam`)
+
       - `type`: `OutingWishlistEntryType` `(defaultValue = "place")`
         - ```java
           public enum OutingWishlistEntryType { 
@@ -132,7 +139,9 @@
 - API 명세: `GET /api/v2/member/outing-wishlist/places/{placeId}`
 
 - 요청
+
   - Path Parameter (`@PathVariable`)
+
     - `placeId`: `Long` (`@Positive`)
 
 - 권한
@@ -163,7 +172,9 @@
 - API 명세: `GET /api/v2/member/outing-wishlist/events/{eventId}`
 
 - 요청
+
   - Path Parameter (`@PathVariable`)
+
     - `eventId`: `Long` (`@Positive`)
 
 - 권한
@@ -197,7 +208,9 @@
   - 로그인한 사용자
 
 - 요청
+
   - Path Parameter (`@PathVariable`)
+
     - `outingCourseId`: `Long` (`@Positive`)
 
 - 구현 상세
@@ -225,7 +238,9 @@
 - API 명세: `DELETE /api/v2/member/outing-wishlist/places/{placeId}`
 
 - 요청
+
   - Path Parameter (`@PathVariable`)
+
     - `placeId`: `Long` (`@Positive`)
 
 - 권한
@@ -260,7 +275,9 @@
 - API 명세: `DELETE /api/v2/member/outing-wishlist/events/{eventId}`
 
 - 요청
+
   - Path Parameter (`@PathVariable`)
+
     - `eventId`: `Long` (`@Positive`)
 
 - 권한
@@ -295,7 +312,9 @@
 - API 명세: `DELETE /api/v2/member/outing-wishlist/outing-courses/{outingCourseId}`
 
 - 요청
+
   - Path Parameter (`@PathVariable`)
+
     - `outingCourseId`: `Long` (`@Positive`)
 
 - 권한
@@ -303,6 +322,7 @@
 
 - 구현 상세
   - 처리 로직
+
      1. `outingCourseId`의 유효성 검증, 실패 시 422 오류 반환
          - `"INVALID_OUTING_COURSE_ID"`, `"유효하지 않은 여행 코스 ID입니다."`
 
