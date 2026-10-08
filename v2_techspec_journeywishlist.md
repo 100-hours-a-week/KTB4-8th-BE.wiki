@@ -99,8 +99,8 @@
       - `filterBy`: `String`(`location`(`type` = `place` 또는 `outingCourse`인 경우에만 유효), `ongoing`(`type` = `event`인 경우에만 유효) 중 하나, @Nullable)
   - 처리 로직
     1. 요청 파라미터가 유효성 검증, 실패 시 422 오류 반환
-        - `"INVALID_TYPE"`, `유효하지 않은 분류입니다.`
-        - `"INVALID_FILTER"`, `유효하지 않은 필터 조건입니다.`
+        - `"INVALID_TYPE"`, `"유효하지 않은 분류입니다."`
+        - `"INVALID_FILTER"`, `"유효하지 않은 필터 조건입니다."`
     2. 액세스 토큰에서 회원 id 추출
         - ```java
           Long.valueOf(jwt.getSubject)
@@ -133,7 +133,7 @@
 - 구현 상세
   - 처리 로직
      1. `placeId`의 유효성 검증, 실패 시 422 오류 반환
-         - `"INVALID_PLACE_ID"`, `유효하지 않은 장소 ID입니다.`
+         - `"INVALID_PLACE_ID"`, `"유효하지 않은 장소 ID입니다."`
      2. `placeId`의 존재 여부 확인, 존재하지 않을 시 404 오류 반환
          - `"PLACE_NOT_FOUND"`, `"장소를 찾을 수 없습니다."`
          - ```java
@@ -158,7 +158,7 @@
 - 구현 상세
   - 처리 로직
      1. `eventId`의 유효성 검증, 실패 시 422 오류 반환
-         - `"INVALID_EVENT_ID"`, `유효하지 않은 행사 ID입니다.`
+         - `"INVALID_EVENT_ID"`, `"유효하지 않은 행사 ID입니다."`
      2. `eventId`의 존재 여부 확인, 존재하지 않을 시 404 오류 반환
          - `"EVENT_NOT_FOUND"`, `"행사를 찾을 수 없습니다."`
          - ```java
@@ -183,7 +183,7 @@
 - 구현 상세
   - 처리 로직
      1. `courseId`의 유효성 검증, 실패 시 422 오류 반환
-         - `"INVALID_OUTING_COURSE_ID"`, `유효하지 않은 여행 코스 ID입니다.`
+         - `"INVALID_OUTING_COURSE_ID"`, `"유효하지 않은 여행 코스 ID입니다."`
      2. `courseId`의 존재 여부 확인, 존재하지 않을 시 404 오류 반환
          - `"OUTING_COURSE_NOT_FOUND"`, `"여행 코스를 찾을 수 없습니다."`
          - ```java
@@ -208,7 +208,7 @@
 - 구현 상세
   - 처리 로직
       1. `placeId`의 유효성 검증, 실패 시 422 오류 반환
-         - `"INVALID_PLACE_ID"`, `유효하지 않은 장소 ID입니다.`
+         - `"INVALID_PLACE_ID"`, `"유효하지 않은 장소 ID입니다."`
       2. 서비스 계층에 요청
          - `memberId`
          - `placeId`
@@ -240,7 +240,7 @@
 - 구현 상세
   - 처리 로직
      1. `eventId`의 유효성 검증, 실패 시 422 오류 반환
-         - `"INVALID_EVENT_ID"`, `유효하지 않은 행사 ID입니다.`
+         - `"INVALID_EVENT_ID"`, `"유효하지 않은 행사 ID입니다."`
      2. 서비스 계층에 요청
          - `memberId`
          - `eventId`
