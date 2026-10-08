@@ -123,7 +123,7 @@
 - API 명세: `GET /api/v2/member/outing-wishlist/places/{placeId}`
 
 - 요청
-  - Path Parameter (`@Valid @PathVariable`)
+  - Path Parameter (`@PathVariable`)
     - `placeId`: `Long` (`@Positive`)
 
 - 권한
@@ -148,7 +148,7 @@
 - API 명세: `GET /api/v2/member/outing-wishlist/events/{eventId}`
 
 - 요청
-  - Path Parameter (`@Valid @PathVariable`)
+  - Path Parameter (`@PathVariable`)
     - `eventId`: `Long` (`@Positive`)
 
 - 권한
@@ -176,7 +176,7 @@
   - 로그인한 사용자
 
 - 요청
-  - Path Parameter (`@Valid @PathVariable`)
+  - Path Parameter (`@PathVariable`)
     - `outingCourseId`: `Long` (`@Positive`)
 
 - 구현 상세
@@ -198,7 +198,7 @@
 - API 명세: `DELETE /api/v2/member/outing-wishlist/places/{placeId}`
 
 - 요청
-  - Path Parameter (`@Valid @PathVariable`)
+  - Path Parameter (`@PathVariable`)
     - `placeId`: `Long` (`@Positive`)
 
 - 권한
@@ -230,7 +230,7 @@
 - API 명세: `DELETE /api/v2/member/outing-wishlist/events/{eventId}`
 
 - 요청
-  - Path Parameter (`@Valid @PathVariable`)
+  - Path Parameter (`@PathVariable`)
     - `eventId`: `Long` (`@Positive`)
 
 - 권한
@@ -262,7 +262,7 @@
 - API 명세: `DELETE /api/v2/member/outing-wishlist/outing-courses/{outingCourseId}`
 
 - 요청
-  - Path Parameter (`@Valid @PathVariable`)
+  - Path Parameter (`@PathVariable`)
     - `outingCourseId`: `Long` (`@Positive`)
 
 - 권한
