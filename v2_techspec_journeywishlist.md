@@ -121,7 +121,7 @@
 
       - `MissingServletRequestParameterException`: 필수 파라미터(`type`)가 누락된 경우
       - `MethodArgumentTypeMismatchException`: 타입 변환에 실패한 경우
-      - `HandlerMethodValidationException`: 유효성 검증을 통과하지 못한 경우
+      - `HandlerMethodValidationException`: Bean Validation을 통과하지 못한 경우
 
   - 처리 로직
     1. 요청 파라미터가 유효성 검증, 실패 시 422 오류 반환
