@@ -46,7 +46,9 @@
     4. `outing_course_id`를 통해 Repository에 해당 여행 코스의 존재 여부 확인
         - 여행 코스가 존재하는 지 확인, 존재하지 않을 시 404 오류 반환 
            - (`"OUTING_COURSE_NOT_FOUND"`, `"여행 코스를 찾을 수 없습니다."`)  
-           - `.findById(outing_course_id).orElseThrow(() -> new OutingCourseNotFoundException())`
+           - ```java
+             .findById(outing_course_id).orElseThrow(() -> new OutingCourseNotFoundException())
+             ```
     5. 현재 시간과 `type='place'`로 여행 위시리스트 엔티티 생성 `(member_id, type="place", outing_course_id, save_datetime)`
         - `(member_id, outing_course_id, Instant.now())`
     6. Repository에 저장
@@ -99,7 +101,9 @@
         - (`"INVALID_TYPE"`, `유효하지 않은 분류입니다.`)
         - (`"INVALID_FILTER"`, `유효하지 않은 필터 조건입니다.`)
     2. 액세스 토큰에서 회원 id 추출
-        - `Long.valueOf(jwt.getSubject)`
+        - ```java
+          Long.valueOf(jwt.getSubject)
+          ```
     3. 서비스 계층에 요청
         - `memberId`
         - `type`
@@ -130,7 +134,9 @@
          - (`"INVALID_PLACE_ID"`, `유효하지 않은 장소 ID입니다.`)
      2. `placeId`의 존재 여부 확인, 존재하지 않을 시 404 오류 반환
          - (`"PLACE_NOT_FOUND"`, `"장소를 찾을 수 없습니다."`)
-         - `...Repository.findById(placeId).orElseThrow(() -> new PlaceNotFoundException())`
+         - ```java
+           ...Repository.findById(placeId).orElseThrow(() -> new PlaceNotFoundException())
+           ```
      3. Repository에서 `placeId`가 가리키는 장소 조회 후 반환
 
 ### 여행 위시리스트에 추가한 행사 상세 조회 API
@@ -152,7 +158,9 @@
          - (`"INVALID_EVENT_ID"`, `유효하지 않은 행사 ID입니다.`)
      2. `eventId`의 존재 여부 확인, 존재하지 않을 시 404 오류 반환
          - (`"EVENT_NOT_FOUND"`, `"행사를 찾을 수 없습니다."`)
-         - `...Repository.findById(eventId).orElseThrow(() -> new EventNotFoundException())`
+         - ```java
+           ...Repository.findById(eventId).orElseThrow(() -> new EventNotFoundException())
+           ```
      3. Repository에서 `eventId`가 가리키는 행사 조회 후 반환
 
 ### 여행 위시리스트에 추가한 여행 코스 상세 조회 API
@@ -174,7 +182,9 @@
          - `"INVALID_OUTING_COURSE_ID"`, `유효하지 않은 여행 코스 ID입니다.`
      2. `courseId`의 존재 여부 확인, 존재하지 않을 시 404 오류 반환
          - `"OUTING_COURSE_NOT_FOUND"`, `"여행 코스를 찾을 수 없습니다."`
-         - `...Repository.findById(courseId).orElseThrow(() -> new OutingCourseNotFoundException)`
+         - ```java
+           ...Repository.findById(courseId).orElseThrow(() -> new OutingCourseNotFoundException)
+           ```
      3. Repository에서 `outingCourseId`가 가리키는 여행 코스 조회 후 반환
 
 ### 여행 위시리스트에서 장소 제거 API
@@ -199,7 +209,9 @@
          - `placeId`
       2. `placeId`의 존재 여부 확인, 존재하지 않을 시 404 오류 반환
          - `"PLACE_NOT_FOUND"`, `"장소를 찾을 수 없습니다."`
-         - `...Repository.findById(placeId).orElseThrow(() -> new PlaceNotFoundException())`
+         - ```java
+           ...Repository.findById(placeId).orElseThrow(() -> new PlaceNotFoundException())
+           ```
       3. Repository에서 `placeId`가 가리키는 장소 삭제
          - `.delete()`
 
@@ -228,7 +240,9 @@
          - `eventId`
      3. `eventId`의 존재 여부 확인, 존재하지 않을 시 404 오류 반환
          - `"EVENT_NOT_FOUND"`, `"행사를 찾을 수 없습니다."`
-         - `...Repository.findById(eventId).orElseThrow(() -> new EventNotFoundException())`
+         - ```java
+           ...Repository.findById(eventId).orElseThrow(() -> new EventNotFoundException())
+           ```
      4. Repository에서 `eventId`가 가리키는 행사 삭제
          - `.delete()`
 
@@ -257,7 +271,9 @@
          - `outingCourseId`
      3. `outingCourseId`의 존재 여부 확인, 존재하지 않을 시 404 오류 반환
          - `"OUTING_COURSE_NOT_FOUND"`, `"여행 코스를 찾을 수 없습니다."`
-         - `...Repository.findById(outingCourseId).orElseThrow(() -> new OutingCourseNotFoundException())`
+         - ```java
+           ...Repository.findById(outingCourseId).orElseThrow(() -> new OutingCourseNotFoundException())
+           ```
      4. Repository에서 `outingCourseId`가 가리키는 여행 코스 삭제
          - `.delete()`
 
