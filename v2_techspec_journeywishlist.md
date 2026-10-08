@@ -31,8 +31,11 @@
   - 로그인한 사용자 (유효하며 블랙리스트에 등재되지 않은 액세스 토큰 보유)
 
 - 구현 상세
+
   - 요청
+
     - 본문 (`@Valid @RequestBody`)
+
       - `outing_course_id`: `Long`(`@NotBlank`)
 
   - 처리 로직
