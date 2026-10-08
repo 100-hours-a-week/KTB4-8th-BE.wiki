@@ -36,7 +36,7 @@
 
     - 본문 (`@Valid @RequestBody`)
 
-      - `outing_course_id`: `Long`(`@NotBlank`)
+      - `outing_course_id`: `Long`(`@Positive`)
 
   - 처리 로직
     1. 요청 본문 유효성 검증, 실패 시 422 오류 반환
