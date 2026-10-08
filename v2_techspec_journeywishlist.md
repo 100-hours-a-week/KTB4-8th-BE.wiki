@@ -272,7 +272,7 @@
 - 구현 상세
   - 처리 로직
      1. `outingCourseId`의 유효성 검증, 실패 시 422 오류 반환
-         - `"INVALID_OUTING_COURSE_ID"`, `유효하지 않은 여행 코스 ID입니다.`
+         - `"INVALID_OUTING_COURSE_ID"`, `"유효하지 않은 여행 코스 ID입니다."`
      2. 서비스 계층에 요청
          - `memberId`
          - `outingCourseId`
