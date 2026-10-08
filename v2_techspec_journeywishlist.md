@@ -32,7 +32,7 @@
 
 - 구현 상세
   - 요청
-    - 본문
+    - 본문 (`@Valid @RequestBody`)
       - 코스 ID(`outing_course_id`): `Long`(`@NotBlank`)
 
   - 처리 로직
@@ -43,19 +43,24 @@
     3. 서비스 계층에 요청
         - `member_id`
         - `...Request`
-    4. `outing_course_id`를 통해 해당 여행 코스의 존재 여부 확인
+    4. `outing_course_id`를 통해 Repository에 해당 여행 코스의 존재 여부 확인
         - 여행 코스가 존재하는 지 확인, 존재하지 않을 시 404 오류 반환 
-           - (`"OUTING_COURSE_NOT_FOUND", "여행 코스를 찾을 수 없습니다."`)  
-           - `...Repository.findById(outing_course_id).orElseThrow(() -> new OutingCourseNotFoundException())`
+           - (`"OUTING_COURSE_NOT_FOUND"`, `"여행 코스를 찾을 수 없습니다."`)  
+           - `.findById(outing_course_id).orElseThrow(() -> new OutingCourseNotFoundException())`
     5. 현재 시간과 `type='place'`로 여행 위시리스트 엔티티 생성 `(member_id, type="place", outing_course_id, save_datetime)`
         - `(member_id, outing_course_id, Instant.now())`
     6. Repository에 저장
          - 만약 저장 중 해당 코스가 기존에 저장된 코스와 중복인 경우 409 오류 반환
            - (`"OUTING_COURSE_DUPLICATE", "기존에 저장된 코스와 중복됩니다."`)
-           - `...Repository.findByMemberIdAndOutingCourseId().ifPresent(() -> new OutingCourseDuplicateException())`
+           - ```
+               ...Repository.findByMemberIdAndOutingCourseId()
+                   .ifPresent(() -> new OutingCourseDuplicateException());
+               ...Repository.save(...);
+             ```
 
   - 트랜잭션 관리
     - 엔티티 생성 및 Repository 저장은 원자적으로 처리되어야 함
+    - `(member_id, outing_course_id)`에 UNIQUE 제약 조건이 필요할 듯?
 
 ### 여행 위시리스트 조회 API
 
@@ -68,7 +73,7 @@
 
 - 구현 상세
   - 요청
-    - 파라미터
+    - 파라미터 (@Valid @RequestParam)
       - `type` (`String`: `place`(default), `event`, `outingCourse` 중 하나)
       - `filterBy` (`String`: `location`(`type` = `place` 또는 `outingCourse`인 경우에만 유효), `ongoing`(`type` = `event`인 경우에만 유효) 중 하나, Nullable)
   - 처리 로직
@@ -78,7 +83,7 @@
     2. 액세스 토큰에서 회원 id 추출
         - `Long.valueOf(jwt.getSubject)`
     3. 서비스 계층에 요청
-        - `member_id`
+        - `memberId`
         - `type`
         - `filterBy`
     4. 회원의 위시리스트 요소 테이블과 (`WHERE member_id = ???`):
@@ -95,7 +100,7 @@
 - API 명세: `GET /api/v2/member/outing-wishlist/places/{placeId}`
 
 - 요청
-  - Path Parameter
+  - Path Parameter (@Valid @PathVariable)
     - `placeId`
 
 - 권한
@@ -115,6 +120,10 @@
 [목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
 
 - API 명세: `GET /api/v2/member/outing-wishlist/events/{eventId}`
+
+- 요청
+  - Path Parameter (@Valid @PathVariable)
+    - `eventId`
 
 - 권한
   - 로그인한 사용자
@@ -137,6 +146,10 @@
 - 권한
   - 로그인한 사용자
 
+- 요청
+  - Path Parameter (@Valid @PathVariable)
+    - `outingCourseId`
+
 - 구현 상세
   - 처리 로직
      1. `courseId`의 유효성 검증, 실패 시 422 오류 반환
@@ -152,6 +165,10 @@
 
 - API 명세: `DELETE /api/v2/member/outing-wishlist/places/{placeId}`
 
+- 요청
+  - Path Parameter (@Valid @PathVariable)
+    - `placeId`
+
 - 권한
   - 로그인한 사용자
 
@@ -159,6 +176,9 @@
   - 처리 로직
       1. `placeId`의 유효성 검증, 실패 시 422 오류 반환
          - `"INVALID_PLACE_ID"`, `유효하지 않은 장소 ID입니다.`
+      2. 서비스 계층에 요청
+         - `memberId`
+         - `placeId`
       2. `placeId`의 존재 여부 확인, 존재하지 않을 시 404 오류 반환
          - `"PLACE_NOT_FOUND"`, `"장소를 찾을 수 없습니다."`
          - `...Repository.findById(placeId).orElseThrow(() -> new PlaceNotFoundException())`
@@ -168,11 +188,15 @@
 - 트랜잭션 관리
   - Soft Delete 정책 (`@Transactional` 필요)
 
-### 여행 위시리스트에서 이벤트 제거 API
+### 여행 위시리스트에서 행사 제거 API
 
 [목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
 
 - API 명세: `DELETE /api/v2/member/outing-wishlist/events/{eventId}`
+
+- 요청
+  - Path Parameter (@Valid @PathVariable)
+    - `eventId`
 
 - 권한
   - 로그인한 사용자
@@ -180,11 +204,14 @@
 - 구현 상세
   - 처리 로직
      1. `eventId`의 유효성 검증, 실패 시 422 오류 반환
-         - `"INVALID_EVENT_ID"`, `유효하지 않은 행사 ID입니다.
-     2. `eventId`의 존재 여부 확인, 존재하지 않을 시 404 오류 반환
+         - `"INVALID_EVENT_ID"`, `유효하지 않은 행사 ID입니다.`
+     2. 서비스 계층에 요청
+         - `memberId`
+         - `eventId`
+     3. `eventId`의 존재 여부 확인, 존재하지 않을 시 404 오류 반환
          - `"EVENT_NOT_FOUND"`, `"행사를 찾을 수 없습니다."`
          - `...Repository.findById(eventId).orElseThrow(() -> new EventNotFoundException())`
-     3. Repository에서 `eventId`가 가리키는 행사 삭제
+     4. Repository에서 `eventId`가 가리키는 행사 삭제
          - `.delete()`
 
 - 트랜잭션 관리
@@ -196,6 +223,10 @@
 
 - API 명세: `DELETE /api/v2/member/outing-wishlist/outing-courses/{outingCourseId}`
 
+- 요청
+  - Path Parameter (@Valid @PathVariable)
+    - `outingCourseId`
+
 - 권한
   - 로그인한 사용자
 
@@ -203,10 +234,13 @@
   - 처리 로직
      1. `outingCourseId`의 유효성 검증, 실패 시 422 오류 반환
          - `"INVALID_OUTING_COURSE_ID"`, `유효하지 않은 여행 코스 ID입니다.`
-     2. `outingCourseId`의 존재 여부 확인, 존재하지 않을 시 404 오류 반환
+     2. 서비스 계층에 요청
+         - `memberId`
+         - `outingCourseId`
+     3. `outingCourseId`의 존재 여부 확인, 존재하지 않을 시 404 오류 반환
          - `"OUTING_COURSE_NOT_FOUND"`, `"여행 코스를 찾을 수 없습니다."`
          - `...Repository.findById(outingCourseId).orElseThrow(() -> new OutingCourseNotFoundException())`
-     3. Repository에서 `outingCourseId`가 가리키는 여행 코스 삭제
+     4. Repository에서 `outingCourseId`가 가리키는 여행 코스 삭제
          - `.delete()`
 
 - 트랜잭션 관리
