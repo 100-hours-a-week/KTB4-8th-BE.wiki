@@ -124,7 +124,7 @@
 
 - 요청
   - Path Parameter (`@Valid @PathVariable`)
-    - `placeId` (`@Positive`)
+    - `placeId`: `Long` (`@Positive`)
 
 - 권한
   - 로그인한 사용자
@@ -149,7 +149,7 @@
 
 - 요청
   - Path Parameter (`@Valid @PathVariable`)
-    - `eventId` (`@Positive`)
+    - `eventId`: `Long` (`@Positive`)
 
 - 권한
   - 로그인한 사용자
@@ -177,7 +177,7 @@
 
 - 요청
   - Path Parameter (`@Valid @PathVariable`)
-    - `outingCourseId` (`@Positive`)
+    - `outingCourseId`: `Long` (`@Positive`)
 
 - 구현 상세
   - 처리 로직
@@ -199,7 +199,7 @@
 
 - 요청
   - Path Parameter (`@Valid @PathVariable`)
-    - `placeId` (`@Positive`)
+    - `placeId`: `Long` (`@Positive`)
 
 - 권한
   - 로그인한 사용자
@@ -231,7 +231,7 @@
 
 - 요청
   - Path Parameter (`@Valid @PathVariable`)
-    - `eventId` (`@Positive`)
+    - `eventId`: `Long` (`@Positive`)
 
 - 권한
   - 로그인한 사용자
@@ -263,7 +263,7 @@
 
 - 요청
   - Path Parameter (`@Valid @PathVariable`)
-    - `outingCourseId` (`@Positive`)
+    - `outingCourseId`: `Long` (`@Positive`)
 
 - 권한
   - 로그인한 사용자
