@@ -49,6 +49,7 @@
            - ```java
              .findById(outing_course_id).orElseThrow(() -> new OutingCourseNotFoundException())
              ```
+           - 코스는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
     5. 현재 시간과 `type='place'`로 여행 위시리스트 엔티티 생성 `(member_id, type="place", outing_course_id, save_datetime)`
         - `(member_id, outing_course_id, Instant.now())`
     6. Repository에 저장
@@ -110,8 +111,9 @@
         - `filterBy`
     4. 회원의 위시리스트 요소 테이블과 (`WHERE member_id = ???`):
         - 장소 테이블을 조인하고, `location`에 따라 한 번 더 필터링 진행한 결과 반환 (`type` = `place`인 경우)
-        - 이벤트 테이블을 조인하고, `현재 시간 < event.end_datetime`로 필터링 진행한 결과 반환 (`type` = `event`인 경우)
+        - 행사 테이블을 조인하고, `현재 시간 < event.end_datetime`로 필터링 진행한 결과 반환 (`type` = `event`인 경우)
         - 여행 코스 테이블을 조인하고, `location`에 따라 한 번 더 필터링 진행한 결과 반환 (`type` = `outingCourse`인 경우)
+        - 장소, 행사, 여행 코스는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
         - QueryDSL 필요?
     5. 검색 결과가 0건일 시, 빈 리스트 반환
 
@@ -187,7 +189,7 @@
          - ```java
            ...Repository.findById(courseId).orElseThrow(() -> new OutingCourseNotFoundException)
            ```
-         - 코스는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
+         - 여행 코스는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
      3. Repository에서 `outingCourseId`가 가리키는 여행 코스 조회 후 반환
 
 ### 여행 위시리스트에서 장소 제거 API
@@ -215,6 +217,7 @@
          - ```java
            ...Repository.findById(placeId).orElseThrow(() -> new PlaceNotFoundException())
            ```
+         - 장소는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
       3. Repository에서 `placeId`가 가리키는 장소 삭제
          - `.delete()`
 
@@ -246,6 +249,7 @@
          - ```java
            ...Repository.findById(eventId).orElseThrow(() -> new EventNotFoundException())
            ```
+         - 행사는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
      4. Repository에서 `eventId`가 가리키는 행사 삭제
          - `.delete()`
 
@@ -277,6 +281,7 @@
          - ```java
            ...Repository.findById(outingCourseId).orElseThrow(() -> new OutingCourseNotFoundException())
            ```
+         - 여행 코스는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
      4. Repository에서 `outingCourseId`가 가리키는 여행 코스 삭제
          - `.delete()`
 
