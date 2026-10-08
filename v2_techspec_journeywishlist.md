@@ -23,7 +23,7 @@
 
 ### 여행 위시리스트에 여행 코스 보관 API
 
-[목차로](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
+[목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
 
 - [API 명세](v2_apidocs_saveoutingcourse): `POST /api/v2/member/outing-wishlist/outing-courses`
 
@@ -59,7 +59,7 @@
 
 ### 여행 위시리스트 조회 API
 
-[목차로](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
+[목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
 
 - API 명세: `GET /api/v2/member/outing-wishlist`
 
@@ -90,7 +90,7 @@
 
 ### 여행 위시리스트에 추가한 장소 상세 조회 API
 
-[목차로](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
+[목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
 
 - API 명세: `GET /api/v2/member/outing-wishlist/places/{placeId}`
 
@@ -112,7 +112,7 @@
 
 ### 여행 위시리스트에 추가한 행사 상세 조회 API
 
-[목차로](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
+[목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
 
 - API 명세: `GET /api/v2/member/outing-wishlist/events/{eventId}`
 
@@ -145,7 +145,7 @@
 
 ### 여행 위시리스트에서 장소 제거 API
 
-[목차로](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
+[목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
 
 - API 명세: `DELETE /api/v2/member/outing-wishlist/places/{placeId}`
 
@@ -167,7 +167,7 @@
 
 ### 여행 위시리스트에서 이벤트 제거 API
 
-[목차로](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
+[목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
 
 - API 명세: `DELETE /api/v2/member/outing-wishlist/events/{eventId}`
 
@@ -189,7 +189,7 @@
 
 ### 여행 위시리스트에서 여행 코스 제거 API
 
-[목차로](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
+[목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
 
 - API 명세: `DELETE /api/v2/member/outing-wishlist/outing-courses/{outingCourseId}`
 
