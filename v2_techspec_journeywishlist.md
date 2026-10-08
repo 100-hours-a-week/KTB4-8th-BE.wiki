@@ -143,9 +143,12 @@
 
 - 요청
 
-  - Path Parameter (`@PathVariable`)
+  - 경로 변수 (`@PathVariable`)
 
     - `placeId`: `Long` (`@Positive`)
+
+      - `MethodArgumentTypeMismatchException`: 숫자가 아니거나 `Long` 범위를 벗어난 경우
+      - `HandlerMethodValidationException`: 0 또는 음수인 경우
 
 - 권한
   - 로그인한 사용자
@@ -176,9 +179,12 @@
 
 - 요청
 
-  - Path Parameter (`@PathVariable`)
+  - 경로 변수 (`@PathVariable`)
 
     - `eventId`: `Long` (`@Positive`)
+
+      - `MethodArgumentTypeMismatchException`: 숫자가 아니거나 `Long` 범위를 벗어난 경우
+      - `HandlerMethodValidationException`: 0 또는 음수인 경우
 
 - 권한
   - 로그인한 사용자
@@ -212,12 +218,16 @@
 
 - 요청
 
-  - Path Parameter (`@PathVariable`)
+  - 경로 변수 (`@PathVariable`)
 
     - `outingCourseId`: `Long` (`@Positive`)
 
+      - `MethodArgumentTypeMismatchException`: 숫자가 아니거나 `Long` 범위를 벗어난 경우
+      - `HandlerMethodValidationException`: 0 또는 음수인 경우
+
 - 구현 상세
   - 처리 로직
+
      1. `outingCourseId`의 유효성 검증, 실패 시 422 오류 반환
          - `"INVALID_OUTING_COURSE_ID"`, `"유효하지 않은 여행 코스 ID입니다."`
 
@@ -242,9 +252,12 @@
 
 - 요청
 
-  - Path Parameter (`@PathVariable`)
+  - 경로 변수 (`@PathVariable`)
 
     - `placeId`: `Long` (`@Positive`)
+
+      - `MethodArgumentTypeMismatchException`: 숫자가 아니거나 `Long` 범위를 벗어난 경우
+      - `HandlerMethodValidationException`: 0 또는 음수인 경우
 
 - 권한
   - 로그인한 사용자
@@ -279,9 +292,12 @@
 
 - 요청
 
-  - Path Parameter (`@PathVariable`)
+  - 경로 변수 (`@PathVariable`)
 
     - `eventId`: `Long` (`@Positive`)
+
+      - `MethodArgumentTypeMismatchException`: 숫자가 아니거나 `Long` 범위를 벗어난 경우
+      - `HandlerMethodValidationException`: 0 또는 음수인 경우
 
 - 권한
   - 로그인한 사용자
@@ -316,9 +332,12 @@
 
 - 요청
 
-  - Path Parameter (`@PathVariable`)
+  - 경로 변수 (`@PathVariable`)
 
     - `outingCourseId`: `Long` (`@Positive`)
+    
+      - `MethodArgumentTypeMismatchException`: 숫자가 아니거나 `Long` 범위를 벗어난 경우
+      - `HandlerMethodValidationException`: 0 또는 음수인 경우
 
 - 권한
   - 로그인한 사용자
