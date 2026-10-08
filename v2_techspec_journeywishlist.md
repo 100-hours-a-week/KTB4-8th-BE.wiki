@@ -76,7 +76,7 @@
 
 - 구현 상세
   - 요청
-    - 파라미터 (`@Valid @RequestParam`)
+    - 파라미터 (`@RequestParam`)
       - `type`: `OutingWishlistEntryType` `(defaultValue = "place")`
         - ```java
           public enum OutingWishlistEntryType { 
