@@ -22,6 +22,9 @@
 - [여행 위시리스트에서 여행 코스 제거 API](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EC%97%AC%ED%96%89-%EC%9C%84%EC%8B%9C%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C-%EC%97%AC%ED%96%89-%EC%BD%94%EC%8A%A4-%EC%A0%9C%EA%B1%B0-api)
 
 ### 여행 위시리스트에 여행 코스 보관 API
+
+[목차로](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
+
 - [API 명세](v2_apidocs_saveoutingcourse): `POST /api/v2/member/outing-wishlist/outing-courses`
 
 - 권한
@@ -55,6 +58,9 @@
     - 엔티티 생성 및 Repository 저장은 원자적으로 처리되어야 함
 
 ### 여행 위시리스트 조회 API
+
+[목차로](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
+
 - API 명세: `GET /api/v2/member/outing-wishlist`
 
 - 권한
@@ -83,6 +89,9 @@
     5. 검색 결과가 0건일 시, 빈 리스트 반환
 
 ### 여행 위시리스트에 추가한 장소 상세 조회 API
+
+[목차로](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
+
 - API 명세: `GET /api/v2/member/outing-wishlist/places/{placeId}`
 
 - 요청
@@ -102,6 +111,9 @@
      3. Repository에서 `placeId`가 가리키는 장소 조회 후 반환
 
 ### 여행 위시리스트에 추가한 행사 상세 조회 API
+
+[목차로](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
+
 - API 명세: `GET /api/v2/member/outing-wishlist/events/{eventId}`
 
 - 권한
@@ -132,6 +144,9 @@
      3. Repository에서 `outingCourseId`가 가리키는 여행 코스 조회 후 반환
 
 ### 여행 위시리스트에서 장소 제거 API
+
+[목차로](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
+
 - API 명세: `DELETE /api/v2/member/outing-wishlist/places/{placeId}`
 
 - 권한
@@ -151,6 +166,9 @@
   - Soft Delete 정책 (`@Transactional` 필요)
 
 ### 여행 위시리스트에서 이벤트 제거 API
+
+[목차로](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
+
 - API 명세: `DELETE /api/v2/member/outing-wishlist/events/{eventId}`
 
 - 권한
@@ -170,6 +188,9 @@
   - Soft Delete 정책 (`@Transactional` 필요)
 
 ### 여행 위시리스트에서 여행 코스 제거 API
+
+[목차로](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
+
 - API 명세: `DELETE /api/v2/member/outing-wishlist/outing-courses/{outingCourseId}`
 
 - 권한
