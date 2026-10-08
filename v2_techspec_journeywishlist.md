@@ -137,6 +137,7 @@
          - ```java
            ...Repository.findById(placeId).orElseThrow(() -> new PlaceNotFoundException())
            ```
+         - 장소는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
      3. Repository에서 `placeId`가 가리키는 장소 조회 후 반환
 
 ### 여행 위시리스트에 추가한 행사 상세 조회 API
@@ -161,6 +162,7 @@
          - ```java
            ...Repository.findById(eventId).orElseThrow(() -> new EventNotFoundException())
            ```
+         - 행사는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
      3. Repository에서 `eventId`가 가리키는 행사 조회 후 반환
 
 ### 여행 위시리스트에 추가한 여행 코스 상세 조회 API
@@ -185,6 +187,7 @@
          - ```java
            ...Repository.findById(courseId).orElseThrow(() -> new OutingCourseNotFoundException)
            ```
+         - 코스는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
      3. Repository에서 `outingCourseId`가 가리키는 여행 코스 조회 후 반환
 
 ### 여행 위시리스트에서 장소 제거 API
