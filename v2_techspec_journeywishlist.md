@@ -94,16 +94,6 @@
 
     - 파라미터 (`@RequestParam`)
 
-      - `type`: `OutingWishlistEntryType` `(defaultValue = "place")`
-        - ```java
-          public enum OutingWishlistEntryType { 
-            PLACE("place"), 
-            EVENT("event"), 
-            OUTING_COURSE("outingCourse")
-
-            ...
-          }
-          ```
       - `filterBy`: `OutingWishlistEntryFilterBy`(`location`(`type` = `place` 또는 `outingCourse`인 경우에만 유효), `ongoing`(`type` = `event`인 경우에만 유효) 중 하나, `@NotBlank`, `required = false`)
         - ```java
           public enum OutingWishlistEntryFilterBy {
@@ -116,7 +106,6 @@
 
   - 처리 로직
     1. 요청 파라미터가 유효성 검증, 실패 시 422 오류 반환
-        - `"INVALID_TYPE"`, `"유효하지 않은 분류입니다."`
         - `"INVALID_FILTER"`, `"유효하지 않은 필터 조건입니다."`
 
     2. 액세스 토큰에서 회원 id 추출
@@ -126,7 +115,6 @@
 
     3. 서비스 계층에 요청
         - `memberId`
-        - `type`
         - `filterBy`
 
     4. 회원의 위시리스트 요소 테이블과 (`WHERE member_id = ???`):
@@ -152,16 +140,6 @@
 
     - 파라미터 (`@RequestParam`)
 
-      - `type`: `OutingWishlistEntryType` `(defaultValue = "place")`
-        - ```java
-          public enum OutingWishlistEntryType { 
-            PLACE("place"), 
-            EVENT("event"), 
-            OUTING_COURSE("outingCourse")
-
-            ...
-          }
-          ```
       - `filterBy`: `OutingWishlistEntryFilterBy`(`location`(`type` = `place` 또는 `outingCourse`인 경우에만 유효), `ongoing`(`type` = `event`인 경우에만 유효) 중 하나, `@NotBlank`, `required = false`)
         - ```java
           public enum OutingWishlistEntryFilterBy {
@@ -174,7 +152,6 @@
 
   - 처리 로직
     1. 요청 파라미터가 유효성 검증, 실패 시 422 오류 반환
-        - `"INVALID_TYPE"`, `"유효하지 않은 분류입니다."`
         - `"INVALID_FILTER"`, `"유효하지 않은 필터 조건입니다."`
 
     2. 액세스 토큰에서 회원 id 추출
@@ -184,7 +161,6 @@
 
     3. 서비스 계층에 요청
         - `memberId`
-        - `type`
         - `filterBy`
 
     4. 회원의 위시리스트 요소 테이블과 (`WHERE member_id = ???`):
@@ -210,16 +186,6 @@
 
     - 파라미터 (`@RequestParam`)
 
-      - `type`: `OutingWishlistEntryType` `(defaultValue = "place")`
-        - ```java
-          public enum OutingWishlistEntryType { 
-            PLACE("place"), 
-            EVENT("event"), 
-            OUTING_COURSE("outingCourse")
-
-            ...
-          }
-          ```
       - `filterBy`: `OutingWishlistEntryFilterBy`(`location`(`type` = `place` 또는 `outingCourse`인 경우에만 유효), `ongoing`(`type` = `event`인 경우에만 유효) 중 하나, `@NotBlank`, `required = false`)
         - ```java
           public enum OutingWishlistEntryFilterBy {
@@ -232,7 +198,6 @@
 
   - 처리 로직
     1. 요청 파라미터가 유효성 검증, 실패 시 422 오류 반환
-        - `"INVALID_TYPE"`, `"유효하지 않은 분류입니다."`
         - `"INVALID_FILTER"`, `"유효하지 않은 필터 조건입니다."`
 
     2. 액세스 토큰에서 회원 id 추출
@@ -242,7 +207,6 @@
 
     3. 서비스 계층에 요청
         - `memberId`
-        - `type`
         - `filterBy`
 
     4. 회원의 위시리스트 요소 테이블과 (`WHERE member_id = ???`):
