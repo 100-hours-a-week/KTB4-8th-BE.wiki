@@ -16,7 +16,7 @@ GET /api/v2/member/outing-wishlist/events/{eventId}
 
 | 필드명 | 설명 |
 | --- | --- |
-| `필드 이름` | 설명 |
+| `eventId` | 조회할 이벤트의 ID입니다. |
 
 ### 본문
 
