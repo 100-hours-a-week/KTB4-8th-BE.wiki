@@ -139,8 +139,120 @@
     5. 검색 결과가 0건일 시, 빈 리스트 반환
 
 ### 여행 위시리스트에 추가한 행사 목록 조회 API
+[목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
+
+- [API 명세](v2_apidocs_outingwishlist_read): `GET /api/v2/member/outing-wishlist/events`
+
+- 권한
+  - 로그인한 사용자 (유효하며 블랙리스트에 등재되지 않은 액세스 토큰 보유)
+
+- 구현 상세
+
+  - 요청
+
+    - 파라미터 (`@RequestParam`)
+
+      - `type`: `OutingWishlistEntryType` `(defaultValue = "place")`
+        - ```java
+          public enum OutingWishlistEntryType { 
+            PLACE("place"), 
+            EVENT("event"), 
+            OUTING_COURSE("outingCourse")
+
+            ...
+          }
+          ```
+      - `filterBy`: `OutingWishlistEntryFilterBy`(`location`(`type` = `place` 또는 `outingCourse`인 경우에만 유효), `ongoing`(`type` = `event`인 경우에만 유효) 중 하나, `@NotBlank`, `required = false`)
+        - ```java
+          public enum OutingWishlistEntryFilterBy {
+            LOCATION("location"),
+            ONGOING("ongoing")
+
+            ...
+          }
+          ```
+
+  - 처리 로직
+    1. 요청 파라미터가 유효성 검증, 실패 시 422 오류 반환
+        - `"INVALID_TYPE"`, `"유효하지 않은 분류입니다."`
+        - `"INVALID_FILTER"`, `"유효하지 않은 필터 조건입니다."`
+
+    2. 액세스 토큰에서 회원 id 추출
+        - ```java
+          Long.valueOf(jwt.getSubject)
+          ```
+
+    3. 서비스 계층에 요청
+        - `memberId`
+        - `type`
+        - `filterBy`
+
+    4. 회원의 위시리스트 요소 테이블과 (`WHERE member_id = ???`):
+        - 장소 테이블을 조인하고, `location`에 따라 한 번 더 필터링 진행한 결과 반환 (`type` = `place`인 경우)
+        - 행사 테이블을 조인하고, `현재 시간 < event.end_datetime`로 필터링 진행한 결과 반환 (`type` = `event`인 경우)
+        - 여행 코스 테이블을 조인하고, `location`에 따라 한 번 더 필터링 진행한 결과 반환 (`type` = `outingCourse`인 경우)
+        - 장소, 행사, 여행 코스는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
+        - QueryDSL 필요?
+
+    5. 검색 결과가 0건일 시, 빈 리스트 반환
 
 ### 여행 위시리스트에 추가한 여행 코스 목록 조회 API
+[목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
+
+- [API 명세](v2_apidocs_outingwishlist_read): `GET /api/v2/member/outing-wishlist/outing-courses`
+
+- 권한
+  - 로그인한 사용자 (유효하며 블랙리스트에 등재되지 않은 액세스 토큰 보유)
+
+- 구현 상세
+
+  - 요청
+
+    - 파라미터 (`@RequestParam`)
+
+      - `type`: `OutingWishlistEntryType` `(defaultValue = "place")`
+        - ```java
+          public enum OutingWishlistEntryType { 
+            PLACE("place"), 
+            EVENT("event"), 
+            OUTING_COURSE("outingCourse")
+
+            ...
+          }
+          ```
+      - `filterBy`: `OutingWishlistEntryFilterBy`(`location`(`type` = `place` 또는 `outingCourse`인 경우에만 유효), `ongoing`(`type` = `event`인 경우에만 유효) 중 하나, `@NotBlank`, `required = false`)
+        - ```java
+          public enum OutingWishlistEntryFilterBy {
+            LOCATION("location"),
+            ONGOING("ongoing")
+
+            ...
+          }
+          ```
+
+  - 처리 로직
+    1. 요청 파라미터가 유효성 검증, 실패 시 422 오류 반환
+        - `"INVALID_TYPE"`, `"유효하지 않은 분류입니다."`
+        - `"INVALID_FILTER"`, `"유효하지 않은 필터 조건입니다."`
+
+    2. 액세스 토큰에서 회원 id 추출
+        - ```java
+          Long.valueOf(jwt.getSubject)
+          ```
+
+    3. 서비스 계층에 요청
+        - `memberId`
+        - `type`
+        - `filterBy`
+
+    4. 회원의 위시리스트 요소 테이블과 (`WHERE member_id = ???`):
+        - 장소 테이블을 조인하고, `location`에 따라 한 번 더 필터링 진행한 결과 반환 (`type` = `place`인 경우)
+        - 행사 테이블을 조인하고, `현재 시간 < event.end_datetime`로 필터링 진행한 결과 반환 (`type` = `event`인 경우)
+        - 여행 코스 테이블을 조인하고, `location`에 따라 한 번 더 필터링 진행한 결과 반환 (`type` = `outingCourse`인 경우)
+        - 장소, 행사, 여행 코스는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
+        - QueryDSL 필요?
+
+    5. 검색 결과가 0건일 시, 빈 리스트 반환
 
 ### 여행 위시리스트에 추가한 장소 상세 조회 API
 
