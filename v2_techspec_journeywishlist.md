@@ -13,7 +13,9 @@
 ### 목차
 
 - [여행 위시리스트에 여행 코스 추가 API](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EC%97%AC%ED%96%89-%EC%9C%84%EC%8B%9C%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90-%EC%97%AC%ED%96%89-%EC%BD%94%EC%8A%A4-%EB%B3%B4%EA%B4%80-api)
-- [여행 위시리스트 조회 API](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EC%97%AC%ED%96%89-%EC%9C%84%EC%8B%9C%EB%A6%AC%EC%8A%A4%ED%8A%B8-%EC%A1%B0%ED%9A%8C-api)
+- [여행 위시리스트에 추가한 장소 목록 조회 API](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EC%97%AC%ED%96%89-%EC%9C%84%EC%8B%9C%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90-%EC%B6%94%EA%B0%80%ED%95%9C-%EC%9E%A5%EC%86%8C-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C-api)
+- [여행 위시리스트에 추가한 행사 목록 조회 API](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EC%97%AC%ED%96%89-%EC%9C%84%EC%8B%9C%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90-%EC%B6%94%EA%B0%80%ED%95%9C-%ED%96%89%EC%82%AC-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C-api)
+- [여행 위시리스트에 추가한 여행 코스 목록 조회 API](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EC%97%AC%ED%96%89-%EC%9C%84%EC%8B%9C%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90-%EC%B6%94%EA%B0%80%ED%95%9C-%EC%97%AC%ED%96%89-%EC%BD%94%EC%8A%A4-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C-api)
 - [여행 위시리스트에 추가한 장소 상세 조회 API](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EC%97%AC%ED%96%89-%EC%9C%84%EC%8B%9C%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90-%EC%B6%94%EA%B0%80%ED%95%9C-%EC%9E%A5%EC%86%8C-%EC%83%81%EC%84%B8-%EC%A1%B0%ED%9A%8C-api)
 - [여행 위시리스트에 추가한 행사 상세 조회 API](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EC%97%AC%ED%96%89-%EC%9C%84%EC%8B%9C%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90-%EC%B6%94%EA%B0%80%ED%95%9C-%ED%96%89%EC%82%AC-%EC%83%81%EC%84%B8-%EC%A1%B0%ED%9A%8C-api)
 - [여행 위시리스트에 추가한 여행 코스 상세 조회 API](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EC%97%AC%ED%96%89-%EC%9C%84%EC%8B%9C%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90-%EC%B6%94%EA%B0%80%ED%95%9C-%EC%97%AC%ED%96%89-%EC%BD%94%EC%8A%A4-%EC%83%81%EC%84%B8-%EC%A1%B0%ED%9A%8C-api)
