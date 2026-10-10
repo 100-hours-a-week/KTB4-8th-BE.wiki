@@ -81,7 +81,7 @@
 
 [목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
 
-- API 명세: `GET /api/v2/member/outing-wishlist`
+- [API 명세](v2_apidocs_outingwishlist_read): `GET /api/v2/member/outing-wishlist`
 
 - 권한
   - 로그인한 사용자 (유효하며 블랙리스트에 등재되지 않은 액세스 토큰 보유)
@@ -140,7 +140,7 @@
 
 [목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
 
-- API 명세: `GET /api/v2/member/outing-wishlist/places/{placeId}`
+- [API 명세](v2_apidocs_outingwishlist_readplace): `GET /api/v2/member/outing-wishlist/places/{placeId}`
 
 - 요청
 
@@ -173,7 +173,7 @@
 
 [목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
 
-- API 명세: `GET /api/v2/member/outing-wishlist/events/{eventId}`
+- [API 명세](v2_apidocs_outingwishlist_readevent): `GET /api/v2/member/outing-wishlist/events/{eventId}`
 
 - 요청
 
@@ -206,7 +206,7 @@
 
 [목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
 
-- API 명세: `GET /api/v2/member/outing-wishlist/outing-courses/{outingCourseId}`
+- [API 명세](v2_apidocs_outingwishlist_readoutingcourse): `GET /api/v2/member/outing-wishlist/outing-courses/{outingCourseId}`
 
 - 권한
   - 로그인한 사용자
@@ -240,7 +240,7 @@
 
 [목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
 
-- API 명세: `DELETE /api/v2/member/outing-wishlist/places/{placeId}`
+- [API 명세](v2_apidocs_outingwishlist_deleteplace): `DELETE /api/v2/member/outing-wishlist/places/{placeId}`
 
 - 요청
 
@@ -277,7 +277,7 @@
 
 [목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
 
-- API 명세: `DELETE /api/v2/member/outing-wishlist/events/{eventId}`
+- [API 명세](v2_apidocs_outingwishlist_deleteevent): `DELETE /api/v2/member/outing-wishlist/events/{eventId}`
 
 - 요청
 
