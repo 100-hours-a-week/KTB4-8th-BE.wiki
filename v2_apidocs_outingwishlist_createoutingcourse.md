@@ -5,57 +5,33 @@
 ### HTTP 요청
 
 ```
-[메소드 종류] [주소]
+POST /api/v2/member/outing-wishlist/outing-courses
 ```
-
-### 매개변수
-
-- 필수
-
-| 필드명 | 설명 |
-| --- | --- |
-| `필드 이름` | 설명 |
-
-- 선택
-
-| 필드명 | 설명 |
-| --- | --- |
-| `필드 이름` | 설명 |
-
-### 경로 변수
-
-| 필드명 | 설명 |
-| --- | --- |
-| `필드 이름` | 설명 |
 
 ### 본문
 
 | 필드명 | 설명 |
 | --- | --- |
-| `필드 이름` | 설명 |
+| `outing_course_id` | 추가할 코스의 ID |
 
 - 예시
 
 ```json
 {
-  들여쓰기는 스페이스 2번
+  "outing_course_id": 15406
 }
 ```
 
 ## 응답
 
-### 속성
-
-| 필드명 | 설명 |
-| --- | --- |
-| `필드 이름` | 설명 |
+이 API는 성공적인 응답 시 본문이 없으며, `Location` 헤더에 저장된 여행 코스의 URI를 담아 전달합니다.
 
 ### 예시
 
-```json
-{
-  들여쓰기는 스페이스 2번
-}
+```http
+HTTP/1.1 201 Created
+Location: /api/v2/member/outing-wishlist/outing-courses/235
+Content-Length: 0
 ```
 
 ## 오류
