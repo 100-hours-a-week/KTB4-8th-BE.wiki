@@ -110,7 +110,7 @@
         - `location`
 
     4. 회원의 위시리스트 요소 테이블과 장소 테이블을 조인, `location`에 따라 한 번 더 필터링 진행한 결과 반환
-        - 장소, 행사, 여행 코스는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
+        - 장소는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
 
     5. 검색 결과가 0건일 시, 빈 리스트 반환
 
@@ -144,7 +144,7 @@
         - `ongoing`
 
     4. 회원의 위시리스트 요소 테이블과 행사 테이블을 조인하고, `ongoing = true`시 `현재 시간 < event.end_datetime`로 필터링 진행한 결과 반환
-        - 장소, 행사, 여행 코스는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
+        - 행사는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
 
     5. 검색 결과가 0건일 시, 빈 리스트 반환
 
@@ -179,7 +179,7 @@
         - `location`
 
     4. 회원의 위시리스트 요소 테이블과 여행 코스 테이블을 조인하고, `location`에 따라 한 번 더 필터링 진행한 결과 반환
-        - 장소, 행사, 여행 코스는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
+        - 여행 코스는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
 
     5. 검색 결과가 0건일 시, 빈 리스트 반환
 
