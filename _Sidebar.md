@@ -6,7 +6,7 @@ v2
  - ERD
    - [여행 코스](v2_erd_course)
  - [API 명세서](v2_apidocs)
-   - [템플릿](v2_apidocs_template)
+
    <details>
    <summary>여행 위시리스트 도메인</summary>
     
@@ -20,6 +20,8 @@ v2
    - [여행 위시리스트에서 여행 코스 제거 API](v2_apidocs_outingwishlist_deleteoutingcourse)
    
    </details>
+
+   - [템플릿](v2_apidocs_template)
 
  - [도메인 테크스펙](v2_techspec)
    - [인증/인가](v2_techspec_auth)
