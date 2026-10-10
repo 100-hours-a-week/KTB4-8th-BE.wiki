@@ -77,7 +77,7 @@
     - 엔티티 생성 및 Repository 저장은 원자적으로 처리되어야 함
     - `(member_id, outing_course_id)`에 UNIQUE 제약 조건이 필요할 듯?
 
-### 여행 위시리스트 조회 API
+### 여행 위시리스트에 추가한 장소 목록 조회 API
 
 [목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
 
@@ -135,6 +135,10 @@
         - QueryDSL 필요?
 
     5. 검색 결과가 0건일 시, 빈 리스트 반환
+
+### 여행 위시리스트에 추가한 행사 목록 조회 API
+
+### 여행 위시리스트에 추가한 여행 코스 목록 조회 API
 
 ### 여행 위시리스트에 추가한 장소 상세 조회 API
 
