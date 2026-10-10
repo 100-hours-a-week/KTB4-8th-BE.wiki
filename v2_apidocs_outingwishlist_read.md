@@ -22,6 +22,10 @@ GET /api/v2/member/outing-wishlist
 | --- | --- |
 | `filterBy` | 조회 결과의 필터링 기준입니다. `location`, `ongoing` 중 하나입니다. |
 
+### 본문
+
+이 메소드는 요청 본문을 따로 필요로 하지 않습니다.
+
 ## 응답
 
 ### 속성
