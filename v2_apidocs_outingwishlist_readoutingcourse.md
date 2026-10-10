@@ -46,7 +46,7 @@ Content-Type: application/json
       "name": String,
       "type": String,
       "category": String,
-      "coordinate" (Nullable): {
+      "coordinate": {
         "lat": Float,
         "lng": Float
       },
