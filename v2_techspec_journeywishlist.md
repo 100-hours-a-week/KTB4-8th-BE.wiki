@@ -314,7 +314,7 @@
 
 [목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
 
-- API 명세: `DELETE /api/v2/member/outing-wishlist/outing-courses/{outingCourseId}`
+- [API 명세](v2_apidocs_outingwishlist_deleteoutingcourse): `DELETE /api/v2/member/outing-wishlist/outing-courses/{outingCourseId}`
 
 - 요청
 
