@@ -6,6 +6,21 @@ v2
  - ERD
    - [여행 코스](v2_erd_course)
  - [API 명세서](v2_apidocs)
+
+   <details>
+   <summary>여행 위시리스트 도메인</summary>
+    
+   - [여행 위시리스트에 여행 코스 추가 API](v2_apidocs_outingwishlist_createoutingcourse)
+   - [여행 위시리스트 조회 API](v2_apidocs_outingwishlist_read)
+   - [여행 위시리스트에 추가한 장소 상세 조회 API](v2_apidocs_outingwishlist_readplace)
+   - [여행 위시리스트에 추가한 행사 상세 조회 API](v2_apidocs_outingwishlist_readevent)
+   - [여행 위시리스트에 추가한 여행 코스 상세 조회 API](v2_apidocs_outingwishlist_readoutingcourse)
+   - [여행 위시리스트에서 장소 제거 API](v2_apidocs_outingwishlist_deleteplace)
+   - [여행 위시리스트에서 행사 제거 API](v2_apidocs_outingwishlist_deleteevent)
+   - [여행 위시리스트에서 여행 코스 제거 API](v2_apidocs_outingwishlist_deleteoutingcourse)
+   
+   </details>
+
  - [도메인 테크스펙](v2_techspec)
    - [인증/인가](v2_techspec_auth)
    - [회원](v2_techspec_member)
