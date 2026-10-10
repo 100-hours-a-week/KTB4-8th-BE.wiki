@@ -19,9 +19,9 @@
 - [여행 위시리스트에 추가한 장소 상세 조회 API](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EC%97%AC%ED%96%89-%EC%9C%84%EC%8B%9C%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90-%EC%B6%94%EA%B0%80%ED%95%9C-%EC%9E%A5%EC%86%8C-%EC%83%81%EC%84%B8-%EC%A1%B0%ED%9A%8C-api)
 - [여행 위시리스트에 추가한 행사 상세 조회 API](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EC%97%AC%ED%96%89-%EC%9C%84%EC%8B%9C%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90-%EC%B6%94%EA%B0%80%ED%95%9C-%ED%96%89%EC%82%AC-%EC%83%81%EC%84%B8-%EC%A1%B0%ED%9A%8C-api)
 - [여행 위시리스트에 추가한 여행 코스 상세 조회 API](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EC%97%AC%ED%96%89-%EC%9C%84%EC%8B%9C%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90-%EC%B6%94%EA%B0%80%ED%95%9C-%EC%97%AC%ED%96%89-%EC%BD%94%EC%8A%A4-%EC%83%81%EC%84%B8-%EC%A1%B0%ED%9A%8C-api)
-- [여행 위시리스트에서 장소 제거 API](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EC%97%AC%ED%96%89-%EC%9C%84%EC%8B%9C%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C-%EC%9E%A5%EC%86%8C-%EC%A0%9C%EA%B1%B0-api)
-- [여행 위시리스트에서 행사 제거 API](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EC%97%AC%ED%96%89-%EC%9C%84%EC%8B%9C%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EC%A0%9C%EA%B1%B0-api)
-- [여행 위시리스트에서 여행 코스 제거 API](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EC%97%AC%ED%96%89-%EC%9C%84%EC%8B%9C%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C-%EC%97%AC%ED%96%89-%EC%BD%94%EC%8A%A4-%EC%A0%9C%EA%B1%B0-api)
+- [여행 위시리스트에 추가한 장소 제거 API](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EC%97%AC%ED%96%89-%EC%9C%84%EC%8B%9C%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C-%EC%9E%A5%EC%86%8C-%EC%A0%9C%EA%B1%B0-api)
+- [여행 위시리스트에 추가한 행사 제거 API](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EC%97%AC%ED%96%89-%EC%9C%84%EC%8B%9C%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EC%A0%9C%EA%B1%B0-api)
+- [여행 위시리스트에 추가한 여행 코스 제거 API](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EC%97%AC%ED%96%89-%EC%9C%84%EC%8B%9C%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C-%EC%97%AC%ED%96%89-%EC%BD%94%EC%8A%A4-%EC%A0%9C%EA%B1%B0-api)
 
 ### 여행 위시리스트에 여행 코스 보관 API
 
@@ -83,7 +83,7 @@
 
 [목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
 
-- [API 명세](v2_apidocs_outingwishlist_read): `GET /api/v2/member/outing-wishlist`
+- [API 명세](v2_apidocs_outingwishlist_read): `GET /api/v2/member/outing-wishlist/places`
 
 - 권한
   - 로그인한 사용자 (유효하며 블랙리스트에 등재되지 않은 액세스 토큰 보유)
@@ -94,15 +94,7 @@
 
     - 파라미터 (`@RequestParam`)
 
-      - `filterBy`: `OutingWishlistEntryFilterBy`(`location`(`type` = `place` 또는 `outingCourse`인 경우에만 유효), `ongoing`(`type` = `event`인 경우에만 유효) 중 하나, `@NotBlank`, `required = false`)
-        - ```java
-          public enum OutingWishlistEntryFilterBy {
-            LOCATION("location"),
-            ONGOING("ongoing")
-
-            ...
-          }
-          ```
+      - `location`: `String`(도, 광역/특별시의 영문명(ex: "incheon", "daegu", ...), `@NotBlank`, `required = false`)
 
   - 처리 로직
     1. 요청 파라미터가 유효성 검증, 실패 시 422 오류 반환
@@ -115,14 +107,10 @@
 
     3. 서비스 계층에 요청
         - `memberId`
-        - `filterBy`
+        - `location`
 
-    4. 회원의 위시리스트 요소 테이블과 (`WHERE member_id = ???`):
-        - 장소 테이블을 조인하고, `location`에 따라 한 번 더 필터링 진행한 결과 반환 (`type` = `place`인 경우)
-        - 행사 테이블을 조인하고, `현재 시간 < event.end_datetime`로 필터링 진행한 결과 반환 (`type` = `event`인 경우)
-        - 여행 코스 테이블을 조인하고, `location`에 따라 한 번 더 필터링 진행한 결과 반환 (`type` = `outingCourse`인 경우)
+    4. 회원의 위시리스트 요소 테이블과 장소 테이블을 조인, `location`에 따라 한 번 더 필터링 진행한 결과 반환
         - 장소, 행사, 여행 코스는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
-        - QueryDSL 필요?
 
     5. 검색 결과가 0건일 시, 빈 리스트 반환
 
@@ -140,15 +128,7 @@
 
     - 파라미터 (`@RequestParam`)
 
-      - `filterBy`: `OutingWishlistEntryFilterBy`(`location`(`type` = `place` 또는 `outingCourse`인 경우에만 유효), `ongoing`(`type` = `event`인 경우에만 유효) 중 하나, `@NotBlank`, `required = false`)
-        - ```java
-          public enum OutingWishlistEntryFilterBy {
-            LOCATION("location"),
-            ONGOING("ongoing")
-
-            ...
-          }
-          ```
+      - `ongoing`: `Boolean`(현재 운영 중인 행사만 조회할 지 여부, `@NotBlank`, `required = false`)
 
   - 처리 로직
     1. 요청 파라미터가 유효성 검증, 실패 시 422 오류 반환
@@ -161,14 +141,10 @@
 
     3. 서비스 계층에 요청
         - `memberId`
-        - `filterBy`
+        - `ongoing`
 
-    4. 회원의 위시리스트 요소 테이블과 (`WHERE member_id = ???`):
-        - 장소 테이블을 조인하고, `location`에 따라 한 번 더 필터링 진행한 결과 반환 (`type` = `place`인 경우)
-        - 행사 테이블을 조인하고, `현재 시간 < event.end_datetime`로 필터링 진행한 결과 반환 (`type` = `event`인 경우)
-        - 여행 코스 테이블을 조인하고, `location`에 따라 한 번 더 필터링 진행한 결과 반환 (`type` = `outingCourse`인 경우)
+    4. 회원의 위시리스트 요소 테이블과 행사 테이블을 조인하고, `ongoing = true`시 `현재 시간 < event.end_datetime`로 필터링 진행한 결과 반환
         - 장소, 행사, 여행 코스는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
-        - QueryDSL 필요?
 
     5. 검색 결과가 0건일 시, 빈 리스트 반환
 
@@ -186,15 +162,8 @@
 
     - 파라미터 (`@RequestParam`)
 
-      - `filterBy`: `OutingWishlistEntryFilterBy`(`location`(`type` = `place` 또는 `outingCourse`인 경우에만 유효), `ongoing`(`type` = `event`인 경우에만 유효) 중 하나, `@NotBlank`, `required = false`)
-        - ```java
-          public enum OutingWishlistEntryFilterBy {
-            LOCATION("location"),
-            ONGOING("ongoing")
+      - `location`: `String`(도, 광역/특별시의 영문명(ex: "incheon", "daegu", ...), `@NotBlank`, `required = false`)
 
-            ...
-          }
-          ```
 
   - 처리 로직
     1. 요청 파라미터가 유효성 검증, 실패 시 422 오류 반환
@@ -207,14 +176,10 @@
 
     3. 서비스 계층에 요청
         - `memberId`
-        - `filterBy`
+        - `location`
 
-    4. 회원의 위시리스트 요소 테이블과 (`WHERE member_id = ???`):
-        - 장소 테이블을 조인하고, `location`에 따라 한 번 더 필터링 진행한 결과 반환 (`type` = `place`인 경우)
-        - 행사 테이블을 조인하고, `현재 시간 < event.end_datetime`로 필터링 진행한 결과 반환 (`type` = `event`인 경우)
-        - 여행 코스 테이블을 조인하고, `location`에 따라 한 번 더 필터링 진행한 결과 반환 (`type` = `outingCourse`인 경우)
+    4. 회원의 위시리스트 요소 테이블과 여행 코스 테이블을 조인하고, `location`에 따라 한 번 더 필터링 진행한 결과 반환
         - 장소, 행사, 여행 코스는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
-        - QueryDSL 필요?
 
     5. 검색 결과가 0건일 시, 빈 리스트 반환
 
