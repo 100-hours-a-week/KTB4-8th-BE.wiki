@@ -4,7 +4,7 @@
 
 ### HTTP 요청
 
-```
+```http
 GET /api/v2/member/outing-wishlist/places/{placeId}
 ```
 
