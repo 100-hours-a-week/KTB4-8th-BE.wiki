@@ -25,7 +25,7 @@
 
 [목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
 
-- [API 명세](v2_apidocs_saveoutingcourse): `POST /api/v2/member/outing-wishlist/outing-courses`
+- [API 명세](v2_apidocs_outingwishlist_createoutingcourse): `POST /api/v2/member/outing-wishlist/outing-courses`
 
 - 권한
   - 로그인한 사용자 (유효하며 블랙리스트에 등재되지 않은 액세스 토큰 보유)
