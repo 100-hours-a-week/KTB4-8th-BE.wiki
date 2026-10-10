@@ -38,11 +38,6 @@
 
       - `outing_course_id`: `Long`(`@NotNull` `@Positive`)
 
-    - 유효성 검증에 실패할 수 있는 경우
-
-      - `HttpMessageNotReadableException`: JSON 역직렬화에 실패한 경우, 특히 필드의 타입 변환에 실패한 경우 (필드가 `Long`의 범위를 벗어난 경우)
-      - `MethodArgumentNotValidException`: 필드가 `@NotNull`, `@Positive` 검증을 통과하지 못한 경우
-
   - 처리 로직
     1. 요청 본문 유효성 검증, 실패 시 422 오류 반환
         - `"INVALID_OUTING_COURSE_ID"`, `"유효하지 않은 코스 ID입니다."`
@@ -117,12 +112,6 @@
           }
           ```
 
-    - 유효성 검증에 실패할 수 있는 경우
-
-      - `MissingServletRequestParameterException`: 필수 파라미터(`type`)가 누락된 경우
-      - `MethodArgumentTypeMismatchException`: 타입 변환에 실패한 경우
-      - `HandlerMethodValidationException`: Bean Validation을 통과하지 못한 경우
-
   - 처리 로직
     1. 요청 파라미터가 유효성 검증, 실패 시 422 오류 반환
         - `"INVALID_TYPE"`, `"유효하지 않은 분류입니다."`
@@ -159,11 +148,6 @@
 
     - `placeId`: `Long` (`@Positive`)
 
-  - 유효성 검증에 실패할 수 있는 경우
-
-    - `MethodArgumentTypeMismatchException`: 숫자가 아니거나 `Long` 범위를 벗어난 경우
-    - `HandlerMethodValidationException`: 0 또는 음수인 경우
-
 - 권한
   - 로그인한 사용자
 
@@ -196,11 +180,6 @@
   - 경로 변수 (`@PathVariable`)
 
     - `eventId`: `Long` (`@Positive`)
-
-  - 유효성 검증에 실패할 수 있는 경우
-
-    - `MethodArgumentTypeMismatchException`: 숫자가 아니거나 `Long` 범위를 벗어난 경우
-    - `HandlerMethodValidationException`: 0 또는 음수인 경우
 
 - 권한
   - 로그인한 사용자
@@ -238,11 +217,6 @@
 
     - `outingCourseId`: `Long` (`@Positive`)
 
-  - 유효성 검증에 실패할 수 있는 경우
-
-    - `MethodArgumentTypeMismatchException`: 숫자가 아니거나 `Long` 범위를 벗어난 경우
-    - `HandlerMethodValidationException`: 0 또는 음수인 경우
-
 - 구현 상세
   - 처리 로직
 
@@ -273,11 +247,6 @@
   - 경로 변수 (`@PathVariable`)
 
     - `placeId`: `Long` (`@Positive`)
-
-  - 유효성 검증에 실패할 수 있는 경우
-
-    - `MethodArgumentTypeMismatchException`: 숫자가 아니거나 `Long` 범위를 벗어난 경우
-    - `HandlerMethodValidationException`: 0 또는 음수인 경우
 
 - 권한
   - 로그인한 사용자
@@ -316,11 +285,6 @@
 
     - `eventId`: `Long` (`@Positive`)
 
-  - 유효성 검증에 실패할 수 있는 경우
-
-    - `MethodArgumentTypeMismatchException`: 숫자가 아니거나 `Long` 범위를 벗어난 경우
-    - `HandlerMethodValidationException`: 0 또는 음수인 경우
-
 - 권한
   - 로그인한 사용자
 
@@ -357,11 +321,6 @@
   - 경로 변수 (`@PathVariable`)
 
     - `outingCourseId`: `Long` (`@Positive`)
-    
-  - 유효성 검증에 실패할 수 있는 경우
-
-    - `MethodArgumentTypeMismatchException`: 숫자가 아니거나 `Long` 범위를 벗어난 경우
-    - `HandlerMethodValidationException`: 0 또는 음수인 경우
 
 - 권한
   - 로그인한 사용자
