@@ -8,9 +8,7 @@
 GET /api/v2/member/outing-wishlist/outing-courses/{outingCourseId}
 ```
 
-### 매개변수
-
-- 필수
+### 매개변수## 
 
 이 메소드는 요청 파라미터를 따로 필요로 하지 않습니다.
 
@@ -23,8 +21,6 @@ GET /api/v2/member/outing-wishlist/outing-courses/{outingCourseId}
 ### 본문
 
 이 메소드는 요청 본문을 따로 필요로 하지 않습니다.
-
-- 예시
 
 ## 응답
 
