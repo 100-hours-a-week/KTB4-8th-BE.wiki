@@ -6,7 +6,7 @@ v2
  - ERD
    - [여행 코스](v2_erd_course)
  - [API 명세서](v2_apidocs)
-
+   - [템플릿](v2_apidocs_template)
    <details>
    <summary>여행 위시리스트 도메인</summary>
     
