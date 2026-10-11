@@ -50,26 +50,43 @@ HTTP 상태 코드별 분기 적용, 기본 메세지 작성
 
 404
 
- - type
- - title
+```json
+{
+  "type": URI,
+  "code": String,
+  "title": String,
+  "instance": URI,
+  "trace_id": String
+}
+```
 
 409
 
- - type
- - title
+```json
+{
+  "type": URI,
+  "code": String,
+  "title": String,
+  "instance": URI,
+  "trace_id": String
+}
+```
 
 422
  
 ```json
 {
   "type": URI,
+  "code": String,
   "title": String,
+  "instance": URI,
   "errors": [
     {
       "detail": String,
       "pointer": JSON Pointer
     },
     ...
-  ]
+  ],
+  "trace_id": String
 }
 ```
