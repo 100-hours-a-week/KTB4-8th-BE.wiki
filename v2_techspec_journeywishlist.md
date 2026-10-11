@@ -95,10 +95,12 @@
     - 파라미터 (`@RequestParam`)
 
       - `location`: `String`(도, 광역/특별시의 영문명(ex: "incheon", "daegu", ...), `@NotBlank`, `required = false`)
+      - `cursor`: `String`(조회할 페이지의 커서, `@NotBlank`, `required = false`(요청에 제공되지 않을 시 첫 페이지 조회))
 
   - 처리 로직
     1. 요청 파라미터가 유효성 검증, 실패 시 422 오류 반환
         - `"INVALID_FILTER"`, `"유효하지 않은 필터 조건입니다."`
+        - `"INVALID_CURSOR"`, `"유효하지 않은 커서입니다."`
 
     2. 액세스 토큰에서 회원 id 추출
         - ```java
@@ -108,11 +110,15 @@
     3. 서비스 계층에 요청
         - `memberId`
         - `location`
+        - `cursor`
 
-    4. 회원의 위시리스트 요소 테이블과 장소 테이블을 조인, `location`에 따라 한 번 더 필터링 진행한 결과 반환
+    4. `cursor`가 가리키는 페이지의 존재 확인, 없을 시 404 오류 반환
+        - `"PAGE_NOT_FOUND"`, `"페이지를 찾을 수 없습니다."`
+
+    5. 회원의 위시리스트 요소 테이블과 장소 테이블을 조인, `location`에 따라 한 번 더 필터링 진행한 결과 반환
         - 장소는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
 
-    5. 검색 결과가 0건일 시, 빈 리스트 반환
+    6. 검색 결과가 0건일 시, 빈 리스트 반환
 
 ### 여행 위시리스트에 추가한 행사 목록 조회 API
 [목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
@@ -129,10 +135,12 @@
     - 파라미터 (`@RequestParam`)
 
       - `ongoing`: `Boolean`(현재 운영 중인 행사만 조회할 지 여부, `@NotBlank`, `required = false`)
+      - `cursor`: `String`(조회할 페이지의 커서, `@NotBlank`, `required = false`(요청에 제공되지 않을 시 첫 페이지 조회))
 
   - 처리 로직
     1. 요청 파라미터가 유효성 검증, 실패 시 422 오류 반환
         - `"INVALID_FILTER"`, `"유효하지 않은 필터 조건입니다."`
+        - `"INVALID_CURSOR"`, `"유효하지 않은 커서입니다."`
 
     2. 액세스 토큰에서 회원 id 추출
         - ```java
@@ -142,11 +150,15 @@
     3. 서비스 계층에 요청
         - `memberId`
         - `ongoing`
+        - `cursor`
 
-    4. 회원의 위시리스트 요소 테이블과 행사 테이블을 조인하고, `ongoing = true`시 `현재 시간 < event.end_datetime`로 필터링 진행한 결과 반환
+    4. `cursor`가 가리키는 페이지의 존재 확인, 없을 시 404 오류 반환
+        - `"PAGE_NOT_FOUND"`, `"페이지를 찾을 수 없습니다."`
+
+    5. 회원의 위시리스트 요소 테이블과 행사 테이블을 조인하고, `ongoing = true`시 `현재 시간 < event.end_datetime`로 필터링 진행한 결과 반환
         - 행사는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
 
-    5. 검색 결과가 0건일 시, 빈 리스트 반환
+    6. 검색 결과가 0건일 시, 빈 리스트 반환
 
 ### 여행 위시리스트에 추가한 여행 코스 목록 조회 API
 [목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
@@ -163,11 +175,12 @@
     - 파라미터 (`@RequestParam`)
 
       - `location`: `String`(도, 광역/특별시의 영문명(ex: "incheon", "daegu", ...), `@NotBlank`, `required = false`)
-
+      - `cursor`: `String`(조회할 페이지의 커서, `@NotBlank`, `required = false`(요청에 제공되지 않을 시 첫 페이지 조회))
 
   - 처리 로직
     1. 요청 파라미터가 유효성 검증, 실패 시 422 오류 반환
         - `"INVALID_FILTER"`, `"유효하지 않은 필터 조건입니다."`
+        - `"INVALID_CURSOR"`, `"유효하지 않은 커서입니다."`
 
     2. 액세스 토큰에서 회원 id 추출
         - ```java
@@ -177,11 +190,15 @@
     3. 서비스 계층에 요청
         - `memberId`
         - `location`
+        - `cursor`
 
-    4. 회원의 위시리스트 요소 테이블과 여행 코스 테이블을 조인하고, `location`에 따라 한 번 더 필터링 진행한 결과 반환
+    4. `cursor`가 가리키는 페이지의 존재 확인, 없을 시 404 오류 반환
+        - `"PAGE_NOT_FOUND"`, `"페이지를 찾을 수 없습니다."`
+
+    5. 회원의 위시리스트 요소 테이블과 여행 코스 테이블을 조인하고, `location`에 따라 한 번 더 필터링 진행한 결과 반환
         - 여행 코스는 Soft Delete 정책이 적용되어 `WHERE delete_datetime = null`의 추가 조건 필요
 
-    5. 검색 결과가 0건일 시, 빈 리스트 반환
+    6. 검색 결과가 0건일 시, 빈 리스트 반환
 
 ### 여행 위시리스트에 추가한 장소 상세 조회 API
 
