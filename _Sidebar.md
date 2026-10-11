@@ -12,6 +12,9 @@ v2
     
    - [여행 위시리스트에 여행 코스 추가 API](v2_apidocs_outingwishlist_createoutingcourse)
    - [여행 위시리스트 조회 API](v2_apidocs_outingwishlist_read)
+   - [여행 위시리스트에 추가한 장소 목록 조회 API](v2_apidocs_outingwishlist_readplacelist)
+   - [여행 위시리스트에 추가한 행사 목록 조회 API](v2_apidocs_outingwishlist_readeventlist)
+   - [여행 위시리스트에 추가한 여행 코스 목록 조회 API](v2_apidocs_outingwishlist_readoutingcourselist)
    - [여행 위시리스트에 추가한 장소 상세 조회 API](v2_apidocs_outingwishlist_readplace)
    - [여행 위시리스트에 추가한 행사 상세 조회 API](v2_apidocs_outingwishlist_readevent)
    - [여행 위시리스트에 추가한 여행 코스 상세 조회 API](v2_apidocs_outingwishlist_readoutingcourse)
