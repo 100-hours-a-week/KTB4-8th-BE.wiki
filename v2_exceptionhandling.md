@@ -103,6 +103,8 @@ HTTP 상태 코드별 분기 적용, 기본 메세지 작성, 상태 코드 별 
 
 `HandlerMethodValidationException.getParameterValidationResults().methodParameter.parameterName`(본문이 아닌 경우 = `result.type = ParameterValidationResult`) 또는 `HandlerMethodValidationException.getParameterValidationResults().fieldErrors.field`(본문인 경우 = `result.type = ParameterErrors`)에서 필드 이름을 추출해 오류 코드를 매핑 -> `code`, `detail`, `pointer`
 
+- 파라미터 유효성 검증용 `messageSource`에 각 코드별 `detail`, `pointer`(?) 필요
+
 오류 내용을 받아서, 변환한다
 
 
