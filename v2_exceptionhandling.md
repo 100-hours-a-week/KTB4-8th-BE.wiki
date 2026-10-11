@@ -98,6 +98,8 @@ HTTP 상태 코드별 분기 적용, 기본 메세지 작성, 상태 코드 별 
 
    2. `MethodArgumentNotValidException`
 
+       - `getFieldErrors`로 필드별 오류에 접근할 수 있다고 함
+
 ```java
 @ExceptionHandling(HandlerMethodValidationException.class)
 public void handleHandlerMethodValidationException(
