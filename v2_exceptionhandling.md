@@ -74,9 +74,6 @@ HTTP 상태 코드별 분기 적용, 기본 메세지 작성, 상태 코드 별 
 
 422
 
-1. `@Valid @RequestBody` 단독 -> `MethodArgumentNotValidException` (메소드 파라미터에 대한 직접적인 유효성 검증이 발생하지 않았을 경우)
-2. 나머지 (어떠한 경우던 간에 `@NotNull`, `@Positive` 등 메소드 파라미터에 유효성 검증 어노테이션에 의한 직접적인 유효성 검증이 발생한 경우) -> `HandlerMethodValidationException`
-
 ```json
 {
   "trace_id": String,
@@ -94,6 +91,23 @@ HTTP 상태 코드별 분기 적용, 기본 메세지 작성, 상태 코드 별 
   ]
 }
 ```
+
+1. `@Valid @RequestBody` 단독 -> `MethodArgumentNotValidException` (메소드 파라미터에 대한 직접적인 유효성 검증이 발생하지 않았을 경우)
+2. 나머지 (어떠한 경우던 간에 `@NotNull`, `@Positive` 등 메소드 파라미터에 유효성 검증 어노테이션에 의한 직접적인 유효성 검증이 발생한 경우) -> `HandlerMethodValidationException`
+
+ - 흐름
+
+1. `HandlerMethodValidationException`
+
+`validationResult.getParameterValidationResults()`
+
+`HandlerMethodValidationException.getParameterValidationResults().methodParameter.parameterName`(본문이 아닌 경우 = `result.type = ParameterValidationResult`) 또는 `HandlerMethodValidationException.getParameterValidationResults().fieldErrors.field`(본문인 경우 = `result.type = ParameterErrors`)에서 필드 이름을 추출해 오류 코드를 매핑 -> `code`, `detail`, `pointer`
+
+오류 내용을 받아서, 변환한다
+
+
+
+2. `MethodArgumentNotValidException`
 
 ```java
 @ExceptionHandling(HandlerMethodValidationException.class)
