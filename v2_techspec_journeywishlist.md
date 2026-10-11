@@ -94,7 +94,7 @@
 
     - 파라미터 (`@RequestParam`)
 
-      - `location`: `String`(도, 광역/특별시의 영문명(ex: "incheon", "daegu", ...), `@NotBlank`, `required = false`)
+      - `location`: `String`(도, 광역/특별시의 영문명(ex: `"incheon"`, `"daegu"`, ...), `@NotBlank`, `required = false`)
       - `cursor`: `String`(조회할 페이지의 커서, `@NotBlank`, `required = false`(요청에 제공되지 않을 시 첫 페이지 조회))
 
   - 처리 로직
