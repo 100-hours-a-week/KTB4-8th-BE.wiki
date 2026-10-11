@@ -79,4 +79,6 @@ Content-Type: application/json
 
 | 유형 | 세부정보 | 설명 |
 | --- | --- | --- |
-| `오류 메시지(오류 코드)` | `대응되는 예외 이름` | 설명 |
+| `401` | `INVALID_TOKEN` | 요청의 `Authorization` 헤더의 `Bearer` 토큰이 유효하지 않습니다. |
+| `404` | `EVENT_NOT_FOUND` | 요청에서 제공된 행사 ID가 유효하나 행사 ID가 가리키는 장소를 찾을 수 없습니다. |
+| `422` | `INVALID_EVENT_ID` | 요청에서 제공된 행사 ID가 유효하지 않습니다. |
