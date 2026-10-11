@@ -1,11 +1,11 @@
-# API 명세 - 여행 위시리스트 조회 API
+# API 명세 - 여행 위시리스트에 추가한 장소 목록 조회 API
 
 ## 요청
 
 ### HTTP 요청
 
 ```http
-GET /api/v2/member/outing-wishlist
+GET /api/v2/member/outing-wishlist/places
 ```
 
 ### 매개변수
@@ -29,9 +29,28 @@ GET /api/v2/member/outing-wishlist
 
 ## 응답
 
-### 속성
+요청에 성공할 경우 이 메소드는 다음과 같은 구조의 응답을 반환합니다.
 
-- `type`=`place`인 경우
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "next_cursor": String,
+  "places": {
+    {
+      "place_id": Integer,
+      "name": String,
+      "category": String,
+      "description": String,
+      "address_sg": String
+    },
+    ...
+  }
+}
+```
+
+### 속성
 
 | 필드명 | 설명 |
 | --- | --- |
@@ -43,30 +62,9 @@ GET /api/v2/member/outing-wishlist
 | `description` | AI가 제공하는 해당 장소의 요약 정보입니다. | 
 | `address_sg` | 시 + 구 형태로 제공되는 해당 장소의 주소입니다. |
 
-### 예시
-
-- `type`=`place`인 경우
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-
-{
-  "next_cursor": String,
-  "places": {
-    {
-      "place_id": 314,
-      "name": "메가커피 성수점",
-      "category": "카페",
-      "description": "성수역 근처 건물 1층에 있는 메가커피",
-      "address_sg": "서울시 성동구"
-    },
-    ...
-  }
-}
-```
-
 ## 오류
+
+다음 표는 이 메소드에 대한 호출에 대한 응답으로 API가 반환할 수 있는 오류들의 정보입니다.
 
 | 유형 | 세부정보 | 설명 |
 | --- | --- | --- |
