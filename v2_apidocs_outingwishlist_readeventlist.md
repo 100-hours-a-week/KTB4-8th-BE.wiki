@@ -17,7 +17,7 @@ GET /api/v2/member/outing-wishlist/events
 - 선택
 
 | 필드명 | 타입 | 설명 |
-| --- | --- |
+| --- | --- | --- |
 | `ongoing` | `Boolean` | 현재 운영 중인 행사만 조회할 지의 여부입니다. |
 | `cursor` | `String` | 조회할 페이지의 커서입니다. 누락될 경우 결과의 첫 번째 페이지를 조회합니다. |
 
@@ -56,7 +56,7 @@ Content-Type: application/json
 ### 속성
 
 | 필드명 | 타입 | 설명 |
-| --- | --- |
+| --- | --- | --- |
 | `next_cursor` | `String` | 다음 페이지의 커서입니다. `null`일 경우 더 이상 조회할 결과가 없음을 의미합니다. |
 | `events` | `List` | 필터링 조건에 부합하는 행사들의 목록입니다. |
 | `event_id` | `Integer` | 해당 행사의 ID입니다. |
