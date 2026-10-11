@@ -62,7 +62,7 @@ Content-Type: application/json
 | `event_id` | `Integer` | 해당 행사의 ID입니다. |
 | `name` | `String` | 해당 행사의 이름입니다. |
 | `category` | `String` | 해당 행사의 세부 분류입니다. 예) 팝업 스토어 |
-| `description` | | AI가 제공하는 해당 행사의 요약 정보입니다. | 
+| `description` | `String` | AI가 제공하는 해당 행사의 요약 정보입니다. | 
 | `start_date` | `Date` (`"yyyy-MM-dd"`) | 해당 행사가 시작하는 날짜입니다. |
 | `end_date` | `Date` (`"yyyy-MM-dd"`) | 해당 행사가 종료하는 날짜입니다. |
 | `place` | | 해당 행사가 개최되는 장소를 나타냅니다. |
