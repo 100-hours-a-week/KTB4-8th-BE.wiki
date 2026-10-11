@@ -10,12 +10,6 @@ GET /api/v2/member/outing-wishlist/places
 
 ### 매개변수
 
-- 필수
-
-| 필드명 | 설명 |
-| --- | --- |
-| `type` | 조회할 요소의 분류입니다. `place`(기본값), `event`, `outingCourse` 중 하나입니다. |
-
 - 선택
 
 | 필드명 | 설명 |
