@@ -1,27 +1,25 @@
-# API 명세 - 여행 위시리스트 조회 API
+# API 명세 - 여행 위시리스트에 추가한 행사 목록 조회 API
 
 ## 요청
 
 ### HTTP 요청
 
 ```http
-GET /api/v2/member/outing-wishlist
+GET /api/v2/member/outing-wishlist/events
 ```
 
 ### 매개변수
 
 - 필수
 
-| 필드명 | 설명 |
-| --- | --- |
-| `type` | 조회할 요소의 분류입니다. `place`(기본값), `event`, `outingCourse` 중 하나입니다. |
+이 메소드는 요청 시 필수로 요구하는 파라미터가 없습니다.
 
 - 선택
 
-| 필드명 | 설명 |
+| 필드명 | 타입 | 설명 |
 | --- | --- |
-| `location` | 조회할 장소의 지역 기반 필터의 기준이 될 지역입니다. 유효한 지역은 도, 광역/특별시의 영문 명칭입니다. (예: "incheon") |
-| `cursor` | 조회할 페이지의 커서입니다. 누락될 경우 결과의 첫 번째 페이지를 조회합니다. |
+| `ongoing` | `Boolean` | 현재 운영 중인 행사만 조회할 지의 여부입니다. |
+| `cursor` | `String` | 조회할 페이지의 커서입니다. 누락될 경우 결과의 첫 번째 페이지를 조회합니다. |
 
 ### 본문
 
@@ -29,23 +27,7 @@ GET /api/v2/member/outing-wishlist
 
 ## 응답
 
-### 속성
-
-- `type`=`place`인 경우
-
-| 필드명 | 설명 |
-| --- | --- |
-| `next_cursor` | 다음 페이지의 커서입니다. `null`일 경우 더 이상 조회할 결과가 없음을 의미합니다. |
-| `places` | 필터링 조건에 부합하는 장소들의 목록입니다. |
-| `place_id` | 해당 장소의 ID입니다. |
-| `name` | 해당 장소의 이름입니다. |
-| `category` | 해당 장소의 세부 분류입니다. 예) 카페 |
-| `description` | AI가 제공하는 해당 장소의 요약 정보입니다. | 
-| `address_sg` | 시 + 구 형태로 제공되는 해당 장소의 주소입니다. |
-
-### 예시
-
-- `type`=`place`인 경우
+요청에 성공할 경우 이 메소드는 다음과 같은 구조의 응답을 반환합니다.
 
 ```http
 HTTP/1.1 200 OK
@@ -53,20 +35,43 @@ Content-Type: application/json
 
 {
   "next_cursor": String,
-  "places": {
+  "events": {
     {
-      "place_id": 314,
-      "name": "메가커피 성수점",
-      "category": "카페",
-      "description": "성수역 근처 건물 1층에 있는 메가커피",
-      "address_sg": "서울시 성동구"
+      "event_id": Integer,
+      "name": String,
+      "category": String,
+      "description": String,
+      "start_date": Date,
+      "end_date": Date,
+      "place" : {
+        "name": String,
+        "address_sg": String
+      }
     },
     ...
   }
 }
 ```
 
+### 속성
+
+| 필드명 | 타입 | 설명 |
+| --- | --- |
+| `next_cursor` | `String` | 다음 페이지의 커서입니다. `null`일 경우 더 이상 조회할 결과가 없음을 의미합니다. |
+| `events` | `List` | 필터링 조건에 부합하는 행사들의 목록입니다. |
+| `event_id` | `Integer` | 해당 행사의 ID입니다. |
+| `name` | `String` | 해당 행사의 이름입니다. |
+| `category` | `String` | 해당 행사의 세부 분류입니다. 예) 팝업 스토어 |
+| `description` | AI가 제공하는 해당 행사의 요약 정보입니다. | 
+| `start_date` | `Date` (`"yyyy-MM-dd"`) | 해당 행사가 시작하는 날짜입니다. |
+| `end_date` | `Date` (`"yyyy-MM-dd"`) | 해당 행사가 종료하는 날짜입니다. |
+| `place` | | 해당 행사가 개최되는 장소를 나타냅니다. |
+| `place.name` | `String` | 해당 행사가 개최되는 장소의 이름입니다. |
+| `place.address_sg` | `String` | 시 + 구 형태로 제공되는 해당 행사가 개최되는 장소의 주소입니다. |
+
 ## 오류
+
+다음 표는 이 메소드에 대한 호출에 대한 응답으로 API가 반환할 수 있는 오류들의 정보입니다.
 
 | 유형 | 세부정보 | 설명 |
 | --- | --- | --- |
