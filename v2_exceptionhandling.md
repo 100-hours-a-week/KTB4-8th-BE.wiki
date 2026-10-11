@@ -107,8 +107,8 @@ HTTP 상태 코드별 분기 적용, 기본 메세지 작성, 상태 코드 별 
   
     - `@ExceptionHandling(HandlerMethodValidationException.class)`, `@ExceptionHandling(MethodArgumentNotValidException.class)`
     - 필드 이름과 오류 코드를 매핑
-    - 유효성 검증에 실패한 필드마다 `code`, `detail`, `pointer` 제공
-    - 하나의 `errors` 컬렉션으로 감싸 422 오류로 변환
+    - `FieldErrors`의 각 필드 오류를 `code`, `detail`, `pointer`를 가진 DTO로 매핑하여 `errors` 컬렉션으로 변환
+    - `errors`를 담은 422 오류로 변환
 
   - `message.properties`
     
