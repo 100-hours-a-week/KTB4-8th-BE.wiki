@@ -114,7 +114,7 @@ public void handleHandlerMethodValidationException(
 
 ### 3단계 예외
 
-예외 클래스: 2단계 예외 extend, 예외 별 `code` 선언, 끝
+예외 클래스: 2단계 예외 extend, 예외 별 `code` 선언
 
 `message.properties`: 오류의 `type`, `title`만 선언
 
