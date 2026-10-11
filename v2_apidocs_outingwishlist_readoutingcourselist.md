@@ -38,9 +38,9 @@ Content-Type: application/json
     {
       "course_id": Integer,
       "name": String,
-      "address_sg": String (시 + 구),
+      "address_sg": String,
       "duration_hours": Integer,
-      "save_date": Date("YYYY-MM-DD"),
+      "save_date": Date,
       "stops": {
         "count": Integer,
         "items": {
@@ -50,8 +50,8 @@ Content-Type: application/json
             "name": String,
             "type": String,
             "category": String,
-            "start_date": Date("YYYY-MM-DD", Nullable(type="event"가 아닐 시)),
-            "end_date": Date("YYYY-MM-DD", Nullable(type="event"가 아닐 시))
+            "start_date": Date,
+            "end_date": Date
           },
           ...
         }
