@@ -52,11 +52,11 @@ HTTP 상태 코드별 분기 적용, 기본 메세지 작성
 
 ```json
 {
-  "type": URI,
+  "trace_id": String,
   "code": String,
+  "type": URI,
   "title": String,
-  "instance": URI,
-  "trace_id": String
+  "instance": URI
 }
 ```
 
@@ -64,11 +64,11 @@ HTTP 상태 코드별 분기 적용, 기본 메세지 작성
 
 ```json
 {
-  "type": URI,
+  "trace_id": String,
   "code": String,
+  "type": URI,
   "title": String,
-  "instance": URI,
-  "trace_id": String
+  "instance": URI
 }
 ```
 
@@ -76,8 +76,9 @@ HTTP 상태 코드별 분기 적용, 기본 메세지 작성
  
 ```json
 {
-  "type": URI,
+  "trace_id": String,
   "code": String,
+  "type": URI,
   "title": String,
   "instance": URI,
   "errors": [
@@ -86,7 +87,6 @@ HTTP 상태 코드별 분기 적용, 기본 메세지 작성
       "pointer": JSON Pointer
     },
     ...
-  ],
-  "trace_id": String
+  ]
 }
 ```
