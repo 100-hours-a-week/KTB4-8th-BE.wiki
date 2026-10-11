@@ -23,7 +23,7 @@
 - [여행 위시리스트에 추가한 행사 제거 API](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EC%97%AC%ED%96%89-%EC%9C%84%EC%8B%9C%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EC%A0%9C%EA%B1%B0-api)
 - [여행 위시리스트에 추가한 여행 코스 제거 API](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EC%97%AC%ED%96%89-%EC%9C%84%EC%8B%9C%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C-%EC%97%AC%ED%96%89-%EC%BD%94%EC%8A%A4-%EC%A0%9C%EA%B1%B0-api)
 
-### 여행 위시리스트에 여행 코스 보관 API
+### 여행 위시리스트에 여행 코스 추가 API
 
 [목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
 
