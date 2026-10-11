@@ -73,7 +73,10 @@ HTTP 상태 코드별 분기 적용, 기본 메세지 작성, 상태 코드 별 
 ```
 
 422
- 
+
+1. `@Valid @RequestBody` 단독 -> `MethodArgumentNotValidException` (메소드 파라미터에 대한 직접적인 유효성 검증이 발생하지 않았을 경우)
+2. 나머지 (어떠한 경우던 간에 `@NotNull`, `@Positive` 등 메소드 파라미터에 유효성 검증 어노테이션에 의한 직접적인 유효성 검증이 발생한 경우) -> `HandlerMethodValidationException`
+
 ```json
 {
   "trace_id": String,
