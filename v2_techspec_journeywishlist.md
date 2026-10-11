@@ -83,7 +83,7 @@
 
 [목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
 
-- [API 명세](v2_apidocs_outingwishlist_read): `GET /api/v2/member/outing-wishlist/places`
+- [API 명세](v2_apidocs_outingwishlist_readplacelist): `GET /api/v2/member/outing-wishlist/places`
 
 - 권한
   - 로그인한 사용자 (유효하며 블랙리스트에 등재되지 않은 액세스 토큰 보유)
@@ -123,7 +123,7 @@
 ### 여행 위시리스트에 추가한 행사 목록 조회 API
 [목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
 
-- [API 명세](v2_apidocs_outingwishlist_read): `GET /api/v2/member/outing-wishlist/events`
+- [API 명세](v2_apidocs_outingwishlist_readeventlist): `GET /api/v2/member/outing-wishlist/events`
 
 - 권한
   - 로그인한 사용자 (유효하며 블랙리스트에 등재되지 않은 액세스 토큰 보유)
@@ -163,7 +163,7 @@
 ### 여행 위시리스트에 추가한 여행 코스 목록 조회 API
 [목차로 돌아가기](https://github.com/100-hours-a-week/KTB4-8th-BE/wiki/v2_techspec_journeywishlist#%EB%AA%A9%EC%B0%A8)
 
-- [API 명세](v2_apidocs_outingwishlist_read): `GET /api/v2/member/outing-wishlist/outing-courses`
+- [API 명세](v2_apidocs_outingwishlist_readoutingcourselist): `GET /api/v2/member/outing-wishlist/outing-courses`
 
 - 권한
   - 로그인한 사용자 (유효하며 블랙리스트에 등재되지 않은 액세스 토큰 보유)
