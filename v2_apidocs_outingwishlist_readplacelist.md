@@ -10,6 +10,10 @@ GET /api/v2/member/outing-wishlist/places
 
 ### 매개변수
 
+- 필수
+
+이 메소드는 요청 시 필수로 요구하는 파라미터가 없습니다.
+
 - 선택
 
 | 필드명 | 설명 |
