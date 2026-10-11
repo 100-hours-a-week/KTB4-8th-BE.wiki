@@ -109,3 +109,19 @@ public void handleHandlerMethodValidationException(
   }
 }
 ```
+
+## TO-BE
+
+### 3단계 예외
+
+예외 클래스: 2단계 예외 extend, 예외 별 `code` 선언, 끝
+
+`message.properties`: 오류의 `type`, `title`만 선언
+
+### 2단계 예외
+
+각 상태 코드 별 fallback용 `code`, `type`, `title` 선언
+
+### base class
+
+`code`를 이용해 `message.properties`에서 오류에 해당하는 `type`, `title` 조회, `ProblemDetail` 생성
