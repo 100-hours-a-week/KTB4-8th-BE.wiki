@@ -37,4 +37,8 @@ v2
    - [마이페이지](v2_programspec_mypage)
    - [유튜브 연동 페이지](v2_programspec_youtubelink)
 
+  - 기타
+   - [페이징](v2_paging)
+   - [예외 처리](v2_exceptionhandling)
+
 v3
