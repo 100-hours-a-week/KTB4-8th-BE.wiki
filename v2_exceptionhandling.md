@@ -115,3 +115,7 @@ HTTP 상태 코드별 분기 적용, 기본 메세지 작성, 상태 코드 별 
 ### base class
 
 `code`를 이용해 `message.properties`에서 오류에 해당하는 `type`, `title` 조회, `ProblemDetail` 생성
+
+```java
+new ErrorResponseException(status, body, cause, messageDetailCode, null)
+```
