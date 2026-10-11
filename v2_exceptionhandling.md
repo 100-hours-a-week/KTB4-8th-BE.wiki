@@ -42,7 +42,7 @@
 
 ### 2단계
 
-HTTP 상태 코드별 분기 적용, 기본 메세지 작성
+HTTP 상태 코드별 분기 적용, 기본 메세지 작성, 상태 코드 별 `ProblemDetail` 형식 정의
 
 ### 3단계
 
@@ -83,10 +83,23 @@ HTTP 상태 코드별 분기 적용, 기본 메세지 작성
   "instance": URI,
   "errors": [
     {
+      "code": "String",
       "detail": String,
       "pointer": JSON Pointer
     },
     ...
   ]
+}
+```
+
+```java
+@ExceptionHandling(HandlerMethodValidationException.class)
+public void handleHandlerMethodValidationException(
+  HandlerMethodValidationException exception,
+  Locale locale
+) {
+  if (exception.isForReturnValue()) {
+
+  }
 }
 ```
