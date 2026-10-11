@@ -44,33 +44,23 @@
 
 HTTP 상태 코드별 분기 적용, 기본 메세지 작성, 상태 코드 별 `ProblemDetail` 형식 정의
 
+기본 형식
+
+```json
+{
+  "trace_id": String,
+  "code": String,
+  "type": URI,
+  "title": String,
+  "instance": URI,
+}
+```
+
 ### 3단계
 
 상태 코드에서 더 세부적으로 분기가 필요한 본문들
 
-404
-
-```json
-{
-  "trace_id": String,
-  "code": String,
-  "type": URI,
-  "title": String,
-  "instance": URI
-}
-```
-
-409
-
-```json
-{
-  "trace_id": String,
-  "code": String,
-  "type": URI,
-  "title": String,
-  "instance": URI
-}
-```
+- 401, 404, 409, 502?는 세부적으로 나눌 필요가 있음 
 
 422
 
@@ -97,16 +87,16 @@ HTTP 상태 코드별 분기 적용, 기본 메세지 작성, 상태 코드 별 
 
  - 흐름
 
-1. `HandlerMethodValidationException`
+   1. `HandlerMethodValidationException`
 
-`HandlerMethodValidationException.getParameterValidationResults().methodParameter.parameterName`(본문이 아닌 경우 = `result.type = ParameterValidationResult`) 또는 `HandlerMethodValidationException.getParameterValidationResults().fieldErrors.field`(본문인 경우 = `result.type = ParameterErrors`)에서 필드 이름을 추출해 오류 코드를 매핑 -> `code`, `detail`, `pointer`
+       - `HandlerMethodValidationException.getParameterValidationResults().methodParameter.parameterName`(본문이 아닌 경우 = `result.type = ParameterValidationResult`) 또는 `HandlerMethodValidationException.getParameterValidationResults().fieldErrors.field`(본문인 경우 = `result.type = ParameterErrors`)에서 필드 이름을 추출해 오류 코드를 매핑 -> `code`, `detail`, `pointer`
 
-- 파라미터 유효성 검증용 `messageSource`에 각 코드별 `detail`, `pointer` 필요
-  - 이 누락을 컴파일 예외로 예방한다면?
+       - 파라미터 유효성 검증용 `messageSource`에 각 코드별 `detail`, `pointer` 필요
+         - 이 누락을 컴파일 예외로 예방한다면?
 
-- `FieldErrors`에서는 `field`가 전체 경로를 가지기 때문에, 매핑 시 `split(".")` 등으로 슬라이싱 필요할 듯
+       - `FieldErrors`에서는 `field`가 전체 경로를 가지기 때문에, 매핑 시 `split(".")` 등으로 슬라이싱 필요할 듯
 
-2. `MethodArgumentNotValidException`
+   2. `MethodArgumentNotValidException`
 
 ```java
 @ExceptionHandling(HandlerMethodValidationException.class)
