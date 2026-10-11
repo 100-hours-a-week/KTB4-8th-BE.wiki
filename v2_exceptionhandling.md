@@ -48,3 +48,28 @@ HTTP 상태 코드별 분기 적용, 기본 메세지 작성
 
 상태 코드에서 더 세부적으로 분기가 필요한 본문들
 
+404
+
+ - type
+ - title
+
+409
+
+ - type
+ - title
+
+422
+ 
+```json
+{
+  "type": URI,
+  "title": String,
+  "errors": [
+    {
+      "detail": String,
+      "pointer": JSON Pointer
+    },
+    ...
+  ]
+}
+```
