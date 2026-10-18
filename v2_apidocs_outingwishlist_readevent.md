@@ -32,7 +32,7 @@ Content-Type: application/json
 
 {
     "event_id": Integer,
-    "name": Integer,
+    "name": String,
     "category": String,
     "description": String,
     "videos_featured_link": {
